@@ -33,6 +33,18 @@ const meta: Meta<typeof Button> = {
         options: ["md", "lg"],
       },
     },
+    loading: {
+      description: "Shows a spinner and blocks interaction while the work is in flight",
+      control: {
+        type: "boolean",
+      },
+    },
+    disabled: {
+      description: "Blocks interaction",
+      control: {
+        type: "boolean",
+      },
+    },
   },
 };
 
@@ -62,6 +74,8 @@ export const Default: Story = {
           DangerText,
           WarningText,
           InfoText,
+          Loading,
+          Disabled,
         ].map((ButtonStory, index) => (
           <Button {...ButtonStory.args} className="w-fit" key={index}>
             {ButtonStory.args?.children}
@@ -236,5 +250,19 @@ export const PrimaryTextBig: Story = {
     variant: "text",
     size: "lg",
     children: "Primary",
+  },
+};
+
+export const Loading: Story = {
+  args: {
+    children: "Primary",
+    loading: true,
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    children: "Primary",
+    disabled: true,
   },
 };
