@@ -10,7 +10,7 @@ export default function BuildFeiBackdropRoute() {
   return (
     <main className="fixed inset-0 overflow-hidden bg-elevation-surface">
       <h1 className="relative z-10 px-6 pt-[7vh] text-center font-primary-black text-[clamp(3rem,min(7vw,12vh),6rem)] leading-none text-font">
-        Build Fei
+        <span className="text-font-danger">Build</span> Fei
       </h1>
       <img
         src={mascot}
