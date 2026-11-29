@@ -27,6 +27,7 @@ import { Error404 } from "@app/components/error-404/error-404";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
 import { EVENTS } from "@app/events/events";
 import { emitter } from "@app/events/emitter.server";
+import { recordUserActivity } from "@app/activity/record-activity.server";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
@@ -137,12 +138,13 @@ export const action: ActionFunction = async ({ request, params }) => {
     }
 
     await updateIssue(issueInputData);
+    await recordUserActivity(request, "worked");
     emitter.emit(EVENTS.ISSUE_CHANGED, Date.now());
   }
 
   if (_action === "delete") {
-    console.log("DELETING ISSUE");
     await deleteIssue(id);
+    await recordUserActivity(request, "worked");
     emitter.emit(EVENTS.ISSUE_DELETED, Date.now());
   }
 
@@ -152,6 +154,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     if (!commentId) return null;
 
     await deleteComment(commentId);
+    await recordUserActivity(request, "worked");
     return redirect(`/projects/${projectId}/board/issue/${id}`, 202);
   }
 

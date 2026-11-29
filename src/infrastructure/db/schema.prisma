@@ -17,6 +17,17 @@ model User {
   issueReporters Issue[]   @relation("issue_reporter")
   issueAssignees Issue[]   @relation("issue_assignee")
   issueComments  Comment[]
+  activityEvents ActivityEvent[]
+}
+
+model ActivityEvent {
+  id        String   @id @default(uuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  kind      String // "signedIn" | "worked" — SQLite has no enums; see @domain/activity
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model Project {

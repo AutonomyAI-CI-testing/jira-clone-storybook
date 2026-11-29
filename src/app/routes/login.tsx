@@ -5,9 +5,10 @@ import type {
 } from "react-router";
 import { data as json, redirect } from "react-router";
 import { useLoaderData } from "react-router";
-import { User } from "@domain/user/user";
+import { User, UserId } from "@domain/user/user";
 import { getUsers } from "@infrastructure/db/user";
 import { getUserSession } from "@app/session-storage/user-storage.server";
+import { recordActivityForUser } from "@app/activity/record-activity.server";
 import { LoginView } from "@app/ui/login/login.view";
 import { formatTags, formatProperties } from "@utils/meta";
 
@@ -62,9 +63,12 @@ export const action: ActionFunction = async ({ request }) => {
   const _action = formData.get("_action") as string;
 
   if (_action === "setUser") {
-    const userId = formData.get("user") as string;
+    const userId = formData.get("user") as UserId;
     const userSession = await getUserSession(request);
     userSession.setUser(userId);
+
+    // The session is not committed yet, so the sign-in is recorded directly.
+    await recordActivityForUser(userId, "signedIn");
 
     return redirect("/projects", {
       headers: { "Set-Cookie": await userSession.commit() },
