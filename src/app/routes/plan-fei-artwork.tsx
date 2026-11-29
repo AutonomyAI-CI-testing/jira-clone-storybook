@@ -7,7 +7,9 @@ export const meta: MetaFunction = () => {
 export default function PlanFeiArtworkRoute() {
   return (
     <div className="fixed inset-0 overflow-hidden bg-elevation-surface">
-      <h1 className="relative z-10 mt-[7vh] text-center font-primary-black text-5xl">Plan fei</h1>
+      <h1 className="relative z-10 mt-[7vh] text-center font-primary-black text-5xl text-font-danger">
+        Plan fei
+      </h1>
       <img
         src="/images/plan-fei-artwork/mascot.png"
         alt=""
