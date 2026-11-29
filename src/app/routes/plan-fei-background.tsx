@@ -14,7 +14,7 @@ export default function PlanFeiBackgroundRoute() {
         src="/images/plan-fei-background/mascot.png"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[70vh] w-auto max-w-full translate-y-[5%] object-contain object-bottom"
+        className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[min(85vh,117vw)] w-auto max-w-full translate-y-[6.4%] object-contain object-bottom"
       />
     </div>
   );
