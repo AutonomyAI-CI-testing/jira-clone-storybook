@@ -4,7 +4,7 @@ export const meta: MetaFunction = () => [{ title: "AutonomyAI" }];
 
 /**
  * The AutonomyAI mark from the supplied design, on a page of its own: a rounded
- * tile filled with the brand's orange gradient, a hairline ring, and the white
+ * tile filled with the brand's orange gradient, a hairline ring, and the yellow
  * sun glyph inside it.
  *
  * The mark keeps the design's own fixed colours rather than the app's semantic
@@ -46,7 +46,7 @@ export default function AutonomyIconRoute() {
         <g
           transform="translate(7 7) scale(0.6667)"
           fill="none"
-          stroke="#ffffff"
+          stroke="#ffd84d"
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
