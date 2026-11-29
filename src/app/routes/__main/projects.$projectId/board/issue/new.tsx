@@ -15,6 +15,7 @@ import { createIssue, CreateIssueInputData } from "@infrastructure/db/issue";
 import { IssuePanel } from "@app/ui/main/project/board/issue-panel/issue-panel.view";
 import { EVENTS } from "@app/events/events";
 import { emitter } from "@app/events/emitter.server";
+import { recordUserActivity } from "@app/activity/record-activity.server";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
 import { formatTags, formatProperties } from "@utils/meta";
 
@@ -113,6 +114,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     }
 
     await createIssue(issueInputData);
+    await recordUserActivity(request, "worked");
 
     emitter.emit(EVENTS.ISSUE_CREATED, Date.now());
   }
