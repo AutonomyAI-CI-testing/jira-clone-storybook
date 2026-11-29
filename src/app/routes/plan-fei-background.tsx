@@ -7,7 +7,7 @@ export const meta: MetaFunction = () => {
 export default function PlanFeiBackgroundRoute() {
   return (
     <div className="fixed inset-0 overflow-hidden bg-elevation-surface">
-      <h1 className="relative z-10 mt-[7vh] text-center font-primary-black text-5xl text-font">
+      <h1 className="relative z-10 mt-[7vh] text-center font-primary-black text-5xl text-font-danger">
         PLan Fei
       </h1>
       <img
