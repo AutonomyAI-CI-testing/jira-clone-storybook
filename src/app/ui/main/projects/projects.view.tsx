@@ -15,7 +15,7 @@ export const ProjectsView = ({
   if (isProjectsIndex) {
     return (
       <div className="grid h-full place-items-center bg-black">
-        <h1 className="font-primary-black text-5xl text-icon-accent-red">
+        <h1 className="font-primary-black text-5xl text-icon-accent-green">
           Fei
         </h1>
       </div>
