@@ -2,7 +2,7 @@ import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = () => [{ title: "Fei" }];
 
-// Standalone page: nothing but the wordmark, centered on a white surface.
+// Standalone page: renders outside the main layout, with no app chrome.
 export default function FeiRoute() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-white">
