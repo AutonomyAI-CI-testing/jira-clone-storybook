@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router";
+import { Link, Outlet, useMatch } from "react-router";
 import { AiOutlinePlus } from "react-icons/ai";
 import { ProjectSummary } from "@domain/project/project";
 import { Button } from "@app/components/button/button";
@@ -7,6 +7,21 @@ import { ProjectCard } from "./project-card/project-card";
 export const ProjectsView = ({
   projectsSummary,
 }: ProjectsViewProps): JSX.Element => {
+  // The projects index is a full-bleed splash: it renders the wordmark alone
+  // and takes over the whole viewport. Nested routes (e.g. /projects/new)
+  // keep the regular projects list.
+  const isProjectsIndex = useMatch("/projects") !== null;
+
+  if (isProjectsIndex) {
+    return (
+      <div className="grid h-full place-items-center bg-black">
+        <h1 className="font-primary-black text-5xl text-icon-accent-red">
+          Fei
+        </h1>
+      </div>
+    );
+  }
+
   return (
     <div className="p-6">
       <h1 className="font-primary-black text-2xl">PROJECTS</h1>
