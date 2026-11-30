@@ -19,12 +19,36 @@ type Ornament = {
 /** The seven points clicked in the recording, at its 1440x900 viewport. */
 const ORNAMENTS: Ornament[] = [
   { id: "a", shape: "star", x: 67.1, y: 17.1, className: "h-9 w-9 -rotate-12" },
-  { id: "b", shape: "sparkle", x: 64, y: 20.4, className: "h-6 w-6 opacity-70" },
+  {
+    id: "b",
+    shape: "sparkle",
+    x: 64,
+    y: 20.4,
+    className: "h-6 w-6 opacity-70",
+  },
   { id: "c", shape: "moon", x: 70.9, y: 22.6, className: "h-7 w-7 rotate-12" },
   { id: "d", shape: "star", x: 24.2, y: 66.7, className: "h-8 w-8 rotate-6" },
-  { id: "e", shape: "moon", x: 26.7, y: 53.4, className: "h-6 w-6 -rotate-12 opacity-70" },
-  { id: "f", shape: "star", x: 62.8, y: 65.3, className: "h-10 w-10 rotate-12" },
-  { id: "g", shape: "sparkle", x: 65.6, y: 51.9, className: "h-6 w-6 rotate-45" },
+  {
+    id: "e",
+    shape: "moon",
+    x: 26.7,
+    y: 53.4,
+    className: "h-6 w-6 -rotate-12 opacity-70",
+  },
+  {
+    id: "f",
+    shape: "star",
+    x: 62.8,
+    y: 65.3,
+    className: "h-10 w-10 rotate-12",
+  },
+  {
+    id: "g",
+    shape: "sparkle",
+    x: 65.6,
+    y: 51.9,
+    className: "h-6 w-6 rotate-45",
+  },
 ];
 
 const ORNAMENT_PATHS: Record<OrnamentShape, string> = {
