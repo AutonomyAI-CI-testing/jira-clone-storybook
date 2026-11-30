@@ -39,6 +39,30 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 
+export const DefaultLabel: Story = {
+  render: () => (
+    <div className="p-4">
+      <Button className="w-fit" />
+    </div>
+  ),
+};
+
+export const DefaultLabelVariants: Story = {
+  render: () => (
+    <div className="grid grid-cols-3 gap-4 p-4">
+      <Button className="w-fit" />
+      <Button color="neutral" className="w-fit" />
+      <Button color="danger" className="w-fit" />
+      <Button variant="subtlest" className="w-fit" />
+      <Button variant="subtlest" color="neutral" className="w-fit" />
+      <Button variant="subtlest" color="danger" className="w-fit" />
+      <Button variant="text" className="w-fit" />
+      <Button variant="text" color="neutral" className="w-fit" />
+      <Button variant="text" color="danger" className="w-fit" />
+    </div>
+  ),
+};
+
 export const Default: Story = {
   render: () => (
     <>

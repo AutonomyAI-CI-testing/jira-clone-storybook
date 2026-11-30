@@ -1,10 +1,12 @@
 import { forwardRef } from "react";
 import cx from "classix";
 
+const DEFAULT_LABEL = "Click me";
+
 export const Button = forwardRef<HTMLButtonElement, Props>(
   (
     {
-      children,
+      children = DEFAULT_LABEL,
       color = "primary",
       variant = "contained",
       size = "md",
@@ -134,7 +136,7 @@ export const Button = forwardRef<HTMLButtonElement, Props>(
 Button.displayName = "Button";
 
 export interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   color?: "primary" | "neutral" | "success" | "danger" | "warning" | "info";
   variant?: "contained" | "subtlest" | "text";
   size?: "md" | "lg";
