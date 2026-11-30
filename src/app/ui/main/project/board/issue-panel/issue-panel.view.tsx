@@ -10,7 +10,11 @@ import {
 } from "react-router";
 import * as Dialog from "@app/components/dialog/dialog";
 import { toast } from "react-toastify";
-import { CategoryType } from "@domain/category/category";
+import {
+  CategoryType,
+  DEFAULT_CATEGORY_TYPE,
+  isValidCategoryType,
+} from "@domain/category/category";
 import { Issue } from "@domain/issue/issue";
 import { defaultIssuesIds } from "@domain/issue/issue.mock";
 import { Comment, CommentId } from "@domain/comment/comment";
@@ -45,7 +49,14 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
   const transition = useNavigation();
   const location = useLocation();
   const navigate = useNavigate();
-  const initStatus = (params[0].get("category") as CategoryType) || "TODO";
+  // The category comes from the URL, so it is untrusted: a mistyped or stale
+  // ?category= must fall back to the default column instead of reaching
+  // SelectStatus, which throws when the project has no such category.
+  const categoryParam = params[0].get("category");
+  const initStatus: CategoryType =
+    categoryParam && isValidCategoryType(categoryParam)
+      ? categoryParam
+      : DEFAULT_CATEGORY_TYPE;
   const userIsNotReporter = user.id !== reporter.id;
 
   const postData = useCallback(
