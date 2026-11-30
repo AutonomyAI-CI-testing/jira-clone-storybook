@@ -9,7 +9,11 @@ import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
 import { ProjectsView } from "@app/ui/main/projects/projects.view";
+import type { RouteHandle } from "@app/ui/main/main.layout";
 import { formatTags, formatProperties } from "@utils/meta";
+
+// The projects page renders its own full-page screen, with no app header above it.
+export const handle: RouteHandle = { hideAppChrome: true };
 
 export const meta: MetaFunction = () => {
   const title = "Jira clone - Projects";
