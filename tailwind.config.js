@@ -14,6 +14,7 @@ module.exports = {
         info: "var(--color-font-info)",
         warning: "var(--color-font-warning)",
         danger: "var(--color-font-danger)",
+        green: "var(--color-font-green)",
         subtle: "var(--color-font-subtle)",
         subtlest: "var(--color-font-subtlest)",
         selected: "var(--color-font-selected)",

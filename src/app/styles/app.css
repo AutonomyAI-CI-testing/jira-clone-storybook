@@ -161,6 +161,7 @@
   --color-font-brand: var(--Blue700);
   --color-font-success: var(--Green800);
   --color-font-danger: var(--Red800);
+  --color-font-green: var(--Green600);
   --color-font-warning: var(--Orange800);
   --color-font-info: var(--Blue800);
   --color-font-accent-blue: var(--Blue800);
@@ -298,6 +299,7 @@
   --color-font-brand: var(--Blue400);
   --color-font-success: var(--Green300);
   --color-font-danger: var(--Red300);
+  --color-font-green: var(--Green600);
   --color-font-warning: var(--Yellow300);
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
@@ -436,6 +438,7 @@
   --color-font-brand: var(--Red400);
   --color-font-success: var(--Green300);
   --color-font-danger: var(--Red300);
+  --color-font-green: var(--Green600);
   --color-font-warning: var(--Yellow300);
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
@@ -574,6 +577,7 @@
   --color-font-brand: var(--Lime400);
   --color-font-success: var(--Green300);
   --color-font-danger: var(--Red300);
+  --color-font-green: var(--Green600);
   --color-font-warning: var(--Yellow300);
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
@@ -714,6 +718,7 @@
   --color-font-subtlest: var(--Neutral700);
   --color-font-success: var(--Green800);
   --color-font-danger: var(--Red800);
+  --color-font-green: var(--Green600);
   --color-font-warning: var(--Orange800);
   --color-font-info: var(--Blue800);
   --color-font-accent-blue: var(--Blue800);
