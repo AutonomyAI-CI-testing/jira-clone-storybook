@@ -6,7 +6,7 @@ export const meta: MetaFunction = () => [{ title: "Fei" }];
 export default function FeiRoute() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-white">
-      <h1 className="font-primary-black text-5xl text-black">Fei</h1>
+      <h1 className="font-primary-black text-5xl text-[var(--Red800)]">Fei</h1>
     </div>
   );
 }
