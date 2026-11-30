@@ -81,6 +81,10 @@ export const Default: Story = {
   ),
 };
 
+export const DefaultLabel: Story = {
+  render: () => <Button />,
+};
+
 export const Primary: Story = {
   args: {
     children: "Primary",
