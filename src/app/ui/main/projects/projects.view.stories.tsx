@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { withMainContext, withRemixStub } from "@app/stories/utils";
-import { projectsMock } from "@domain/project/project.mock";
+import { createRoutesStub } from "react-router";
+import { withMainContext } from "@app/stories/utils";
 import { ProjectsView } from "./projects.view";
 
 const meta: Meta<typeof ProjectsView> = {
@@ -11,7 +11,15 @@ const meta: Meta<typeof ProjectsView> = {
   },
   decorators: [
     (Story) => {
-      return withRemixStub(withMainContext(Story));
+      // ProjectsView only renders its splash on /projects.
+      const RemixStub = createRoutesStub([
+        {
+          path: "/projects",
+          Component: () => withMainContext(Story),
+        },
+      ]);
+
+      return <RemixStub initialEntries={["/projects"]} />;
     },
   ],
 };
@@ -19,28 +27,4 @@ const meta: Meta<typeof ProjectsView> = {
 export default meta;
 type Story = StoryObj<typeof ProjectsView>;
 
-const projectsSummary = projectsMock.map((project) => ({
-  id: project.id,
-  name: project.name,
-  description: project.description,
-  image: project.image,
-  createdAt: project.createdAt,
-}));
-
-export const Default: Story = {
-  args: {
-    projectsSummary: projectsSummary,
-  },
-};
-
-export const SingleProject: Story = {
-  args: {
-    projectsSummary: projectsSummary.slice(0, 1),
-  },
-};
-
-export const Empty: Story = {
-  args: {
-    projectsSummary: [],
-  },
-};
+export const Default: Story = {};
