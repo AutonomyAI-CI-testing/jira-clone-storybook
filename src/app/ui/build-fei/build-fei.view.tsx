@@ -1,7 +1,7 @@
 export const BuildFeiView = () => {
   return (
     <div className="relative flex h-full flex-col gap-2 overflow-hidden pb-4">
-      <h1 className="mt-[6vh] text-center font-primary-black text-5xl text-font-danger">
+      <h1 className="mt-[6vh] text-center font-primary-black text-5xl text-font-success">
         Build fei
       </h1>
       <img
