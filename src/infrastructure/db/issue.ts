@@ -94,6 +94,19 @@ export const createIssue = async (issue: CreateIssueInputData): Promise<IssueId>
 
 export type UpdateIssueInputData = CreateIssueInputData & { id: IssueId };
 export const updateIssue = async (issue: UpdateIssueInputData) => {
+  const storedComments = await db.comment.findMany({
+    where: { issueId: issue.id },
+    select: { id: true, message: true },
+  });
+  const storedMessageById = new Map(storedComments.map((comment) => [comment.id, comment.message]));
+
+  // Only write the comments whose message actually changed. Prisma restamps
+  // `updatedAt` on every row it is asked to update, so upserting the whole list
+  // on each save marked every untouched comment as EDITED.
+  const changedComments = issue.comments.filter(
+    (comment) => storedMessageById.get(comment.id) !== comment.message
+  );
+
   await db.issue.update({
     where: {
       id: issue.id,
@@ -103,7 +116,7 @@ export const updateIssue = async (issue: UpdateIssueInputData) => {
       priority: undefined,
       priorityId: issue.priority,
       comments: {
-        upsert: issue.comments.map((comment) => {
+        upsert: changedComments.map((comment) => {
           const commentInput: Omit<Prisma.CommentCreateInput, "issue"> = {
             id: comment.id,
             message: comment.message,
