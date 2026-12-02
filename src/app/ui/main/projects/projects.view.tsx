@@ -8,7 +8,9 @@ export const ProjectsView = ({
 
   return (
     <div className="fixed inset-0 z-20 grid place-items-center bg-black">
-      <h1 className="font-primary-black text-5xl text-icon-danger">Fei</h1>
+      <h1 className="font-primary-black text-5xl text-icon-accent-green">
+        Fei
+      </h1>
     </div>
   );
 };
