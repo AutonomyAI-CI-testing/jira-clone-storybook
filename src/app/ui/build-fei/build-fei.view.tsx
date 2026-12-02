@@ -1,14 +1,15 @@
 export const BuildFeiView = () => {
   return (
-    <div className="relative flex h-full flex-col overflow-hidden pb-4">
-      <h1 className="mt-[3vh] text-center font-primary-black text-5xl text-font">
-        Build fei
-      </h1>
+    <div className="relative h-full overflow-hidden">
       <img
         src="/images/wizard-robot.png"
-        alt="A friendly robot in a wizard hat, holding a magic wand"
-        className="min-h-0 w-full flex-1 object-contain object-bottom"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 m-auto h-full w-auto max-w-none"
       />
+      <h1 className="absolute left-1/2 top-[68%] -translate-x-1/2 -translate-y-1/2 rounded bg-elevation-surface-overlay px-6 py-3 font-primary-black text-5xl text-font shadow-md">
+        Build fei
+      </h1>
     </div>
   );
 };
