@@ -1,4 +1,4 @@
-import { FaCheckSquare } from "react-icons/fa";
+import { FaCheckSquare, FaRegComment } from "react-icons/fa";
 import cx from "classix";
 
 export const TaskIcon = ({
@@ -18,3 +18,10 @@ interface IconProps {
   size?: number;
   className?: string;
 }
+
+export const CommentIcon = ({
+  size = 13,
+  className = "",
+}: IconProps): JSX.Element => (
+  <FaRegComment className={className} size={size} />
+);
