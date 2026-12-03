@@ -233,7 +233,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                     >
                       {transition.state !== "idle" ? (
                         <>
-                          Submmiting
+                          Submitting
                           <Spinner />
                         </>
                       ) : (
