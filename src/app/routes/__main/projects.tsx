@@ -4,7 +4,7 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useLocation } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
@@ -95,5 +95,17 @@ export function ErrorBoundary({ error }: { error: Error }) {
 
 export default function ProjectsRoute() {
   const { projectsSummary } = useLoaderData() as LoaderData;
+  const { pathname } = useLocation();
+
+  // The projects index is a standalone screen. The projects list is still
+  // rendered on /projects/new, where it is the layout behind the dialog.
+  if (pathname === "/projects") {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-black">
+        <h1 className="font-primary-black text-8xl text-font-danger">Fei</h1>
+      </div>
+    );
+  }
+
   return <ProjectsView projectsSummary={projectsSummary} />;
 }
