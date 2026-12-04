@@ -1,4 +1,4 @@
-import { Form } from "react-router";
+import { useSubmit } from "react-router";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { FaPowerOff } from "react-icons/fa";
 import cx from "classix";
@@ -8,6 +8,14 @@ import { Button } from "@app/components/button/button";
 
 export const UserProfile = (): JSX.Element => {
   const { user } = useUserStore();
+  const submit = useSubmit();
+
+  // A menu item consumes Enter and Space to select itself, so a submit button
+  // nested inside it is never activated by the keyboard. Log out runs from the
+  // item's own select event instead, which every activation path reaches.
+  const logOut = (): void => {
+    submit(null, { action: "action/logout", method: "post" });
+  };
 
   return (
     <DropdownMenu.Root>
@@ -28,21 +36,21 @@ export const UserProfile = (): JSX.Element => {
             <span className="mt-2 text-lg text-font">{user.name}</span>
           </DropdownMenu.Item>
           <DropdownMenu.Separator className="h-px bg-border" />
-          <DropdownMenu.Item className="select-none p-1 !outline-none">
-            <Form action="action/logout" method="post">
-              <Button
-                color="danger"
-                variant="subtlest"
-                type="submit"
-                onClick={(e) => e.stopPropagation()} // To prevent dropdown menu from closing
-                className="w-full"
-                // className="flex w-full items-center gap-2 rounded bg-transparent p-2 text-sm text-font-danger hover:bg-background-danger-hovered active:bg-background-danger-pressed"
-                aria-label="Log out"
-              >
-                <FaPowerOff />
-                <span>Log out</span>
-              </Button>
-            </Form>
+          <DropdownMenu.Item
+            asChild
+            className="select-none p-1 !outline-none"
+            onSelect={logOut}
+          >
+            <Button
+              color="danger"
+              variant="subtlest"
+              type="button"
+              className="w-full"
+              aria-label="Log out"
+            >
+              <FaPowerOff />
+              <span>Log out</span>
+            </Button>
           </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
