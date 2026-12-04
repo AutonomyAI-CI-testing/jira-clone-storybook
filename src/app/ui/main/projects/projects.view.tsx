@@ -5,7 +5,7 @@ export const ProjectsView = (): JSX.Element => {
     <>
       {/* Full-screen wordmark: it covers the app header, so the page shows nothing else. */}
       <div className="fixed inset-0 z-20 flex items-center justify-center bg-black">
-        <h1 className="font-primary-black text-5xl text-font-danger">Fei</h1>
+        <h1 className="font-primary-black text-5xl text-font-success">Fei</h1>
       </div>
       <Outlet />
     </>
