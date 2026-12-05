@@ -14,17 +14,28 @@ const meta: Meta<typeof CategoryColumn> = {
   },
   decorators: [
     (Story) => (
-      <DndProvider backend={HTML5Backend}>
-        <ProjectContextProvider project={projectMock1}>
-          {withRemixStub(withMainContext(Story))}
-        </ProjectContextProvider>
-      </DndProvider>
+      // A column sizes itself h-full, so the story needs a definite height for
+      // it to resolve: without one the column collapses to its header strip and
+      // the issue cards are clipped. `display: grid` is what carries the height
+      // down through the providers and the helper's auto-height wrapper.
+      <div
+        style={{ display: "grid", width: COLUMN_WIDTH, height: COLUMN_HEIGHT }}
+      >
+        <DndProvider backend={HTML5Backend}>
+          <ProjectContextProvider project={projectMock1}>
+            {withRemixStub(withMainContext(Story))}
+          </ProjectContextProvider>
+        </DndProvider>
+      </div>
     ),
   ],
 };
 
 export default meta;
 type Story = StoryObj<typeof CategoryColumn>;
+
+const COLUMN_WIDTH = 260;
+const COLUMN_HEIGHT = 560;
 
 const category = projectMock1.categories[0];
 
