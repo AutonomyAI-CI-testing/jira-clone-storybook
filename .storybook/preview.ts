@@ -30,6 +30,7 @@ const preview: Preview = {
         dark: "dark",
         lava: "lava",
         lime: "lime",
+        barbie: "barbie",
       },
       defaultTheme: "light",
     }),
