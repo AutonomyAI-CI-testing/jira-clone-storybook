@@ -6,10 +6,13 @@ export const meta: MetaFunction = () => {
 
 // Standalone page: a white canvas holding the single word "Fei".
 // It sits outside the app shell on purpose, so nothing else renders with it.
+//
+// The page is pinned to the light theme so its white canvas and red text stay
+// the same in every app theme, and it still reads its colours from tokens.
 export default function FeiRoute() {
   return (
-    <main className="grid h-full place-items-center bg-white">
-      <h1 className="font-primary-black text-8xl text-black">Fei</h1>
+    <main className="light grid h-full place-items-center bg-elevation-surface">
+      <h1 className="font-primary-black text-8xl text-font-danger">Fei</h1>
     </main>
   );
 }
