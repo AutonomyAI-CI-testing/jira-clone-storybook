@@ -15,7 +15,11 @@ export const TestCard = () => (
       <span className="font-primary-bold text-sm text-[#b5b5b5]">
         UI magician Agent
       </span>
-      <FiSettings aria-hidden="true" size={16} className="shrink-0 text-[#b5b5b5]" />
+      <FiSettings
+        aria-hidden="true"
+        size={16}
+        className="shrink-0 text-[#b5b5b5]"
+      />
     </div>
 
     <div className="ml-[3px] mt-[18px] flex items-center gap-[9px]">
@@ -42,7 +46,11 @@ export const TestCard = () => (
 
     <div className="mt-7 flex items-center gap-5">
       <span className="text-xs text-[#a4a4a3]">Personal Access Token</span>
-      <FiInfo aria-hidden="true" size={15} className="shrink-0 text-[#a4a4a3]" />
+      <FiInfo
+        aria-hidden="true"
+        size={15}
+        className="shrink-0 text-[#a4a4a3]"
+      />
     </div>
 
     <input
@@ -53,13 +61,17 @@ export const TestCard = () => (
       className={cx(
         fieldClass,
         "mt-3 h-[36px] border border-[#a5adad] px-[19px] text-xs text-[#737470]",
-        "placeholder:text-[#737470]",
+        "placeholder:text-[#737470]"
       )}
     />
 
     <div className="mt-[11px] flex items-center gap-5">
       <span className="text-xs text-[#a3a3a2]">Design URL</span>
-      <FiInfo aria-hidden="true" size={15} className="shrink-0 text-[#a3a3a2]" />
+      <FiInfo
+        aria-hidden="true"
+        size={15}
+        className="shrink-0 text-[#a3a3a2]"
+      />
     </div>
 
     <input
@@ -70,7 +82,7 @@ export const TestCard = () => (
       className={cx(
         fieldClass,
         "mt-[11px] h-[37px] border-2 border-[#929291] px-[18px] text-2xs text-[#71726e]",
-        "placeholder:text-[#71726e]",
+        "placeholder:text-[#71726e]"
       )}
     />
 
