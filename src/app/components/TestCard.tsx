@@ -1,6 +1,18 @@
 import { FiChevronDown, FiChevronUp, FiInfo, FiSettings } from "react-icons/fi";
 import cx from "classix";
 
+const FieldLabel = ({ label, className }: FieldLabelProps) => (
+  <div className={cx("flex items-center gap-5", className)}>
+    <span className="text-xs text-[#a4a4a3]">{label}</span>
+    <FiInfo aria-hidden="true" size={15} className="shrink-0 text-[#a4a4a3]" />
+  </div>
+);
+
+interface FieldLabelProps {
+  label: string;
+  className?: string;
+}
+
 const fieldClass = "w-full bg-[#272822] font-primary-bold";
 
 const buttonClass =
@@ -40,10 +52,7 @@ export const TestCard = () => (
       </span>
     </div>
 
-    <div className="mt-7 flex items-center gap-5">
-      <span className="text-xs text-[#a4a4a3]">Personal Access Token</span>
-      <FiInfo aria-hidden="true" size={15} className="shrink-0 text-[#a4a4a3]" />
-    </div>
+    <FieldLabel label="Personal Access Token" className="mt-7" />
 
     <input
       type="text"
@@ -57,10 +66,7 @@ export const TestCard = () => (
       )}
     />
 
-    <div className="mt-[11px] flex items-center gap-5">
-      <span className="text-xs text-[#a3a3a2]">Design URL</span>
-      <FiInfo aria-hidden="true" size={15} className="shrink-0 text-[#a3a3a2]" />
-    </div>
+    <FieldLabel label="Design URL" className="mt-[11px]" />
 
     <input
       type="text"
