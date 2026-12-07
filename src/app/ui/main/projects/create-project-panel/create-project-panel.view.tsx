@@ -90,7 +90,7 @@ export const CreateProjectPanelView = ({
         <Dialog.Portal container={portalContainer}>
           <Dialog.Overlay
             id="project-panel-overlay"
-            className={isOpen ? "" : "bg-opacity-0"}
+            className={isOpen ? "" : "opacity-0"}
           >
             <Dialog.Content
               onEscapeKeyDown={handleProgrammaticClose}

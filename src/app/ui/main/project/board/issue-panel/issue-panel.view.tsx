@@ -136,7 +136,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
     <>
       <Dialog.Root open={true}>
         <Dialog.Portal container={portalContainer}>
-          <Dialog.Overlay>
+          <Dialog.Overlay className={isOpen ? "" : "opacity-0"}>
             <Dialog.Content
               onEscapeKeyDown={handleProgrammaticClose}
               onPointerDownOutside={handleProgrammaticClose}
