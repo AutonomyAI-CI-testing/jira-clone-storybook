@@ -21,10 +21,10 @@ export const withMainContext = (Story: Story): ReactElement => {
   );
 };
 
-export const withRemixStub = (children: ReactElement) => {
+export const withRemixStub = (children: ReactElement, path = "/") => {
   const RemixStub = createRoutesStub([
     {
-      path: "/",
+      path,
       Component: () => children,
       action: async () => {
         return {
@@ -34,5 +34,5 @@ export const withRemixStub = (children: ReactElement) => {
     },
   ]);
 
-  return <RemixStub />;
+  return <RemixStub initialEntries={[path]} />;
 };
