@@ -10,7 +10,7 @@ const meta: Meta<typeof ProjectsView> = {
   },
   decorators: [
     (Story) => {
-      return withRemixStub(withMainContext(Story));
+      return withRemixStub(withMainContext(Story), "/projects");
     },
   ],
 };
