@@ -116,7 +116,14 @@ const InfoIcon = ({ className }: IconProps): JSX.Element => (
   >
     <circle cx="8" cy="8" r="7.25" stroke="currentColor" strokeWidth="1.3" />
     <circle cx="8" cy="4.4" r="0.95" fill="currentColor" />
-    <rect x="7.15" y="6.7" width="1.7" height="5.2" rx="0.85" fill="currentColor" />
+    <rect
+      x="7.15"
+      y="6.7"
+      width="1.7"
+      height="5.2"
+      rx="0.85"
+      fill="currentColor"
+    />
   </svg>
 );
 
