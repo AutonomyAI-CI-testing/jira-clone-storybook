@@ -7,6 +7,9 @@ const ICONS = {
   info: "/images/test-card/info.png",
 } as const;
 
+const ACTION_BUTTON_CLASS =
+  "h-[37px] w-[85px] cursor-pointer rounded bg-[#843A17] text-[11.5px] leading-[13.92px] text-[#8c8078]";
+
 /**
  * Static reproduction of the "UI magician Agent" panel from the Figma frame
  * (254 x 508). Self-contained: no props, no state and no data — the fields and
@@ -78,16 +81,10 @@ export const TestCard = (): ReactElement => (
     </label>
 
     <div className="mt-[23px] flex gap-[17px] pl-6">
-      <button
-        type="button"
-        className="h-[37px] w-[85px] cursor-pointer rounded bg-[#843A17] text-[11.5px] leading-[13.92px] text-[#8c8078]"
-      >
+      <button type="button" className={ACTION_BUTTON_CLASS}>
         Awesome
       </button>
-      <button
-        type="button"
-        className="h-[37px] w-[85px] cursor-pointer rounded bg-[#843A17] text-[11.5px] leading-[13.92px] text-[#8c8078]"
-      >
+      <button type="button" className={ACTION_BUTTON_CLASS}>
         Prepare
       </button>
     </div>
