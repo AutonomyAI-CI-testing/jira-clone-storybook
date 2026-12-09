@@ -6,7 +6,7 @@ const ICON_DIR = "/images/test-card";
 export const TestCard = (): JSX.Element => (
   <div
     id="testElem"
-    className="flex w-[254px] flex-col bg-elevation-surface px-5 pt-5 pb-6 text-font"
+    className="flex w-[254px] flex-col bg-elevation-surface px-5 pb-6 pt-5 text-font"
   >
     <div className="flex items-center justify-between">
       <span className="font-primary-bold text-xs">UI magician Agent</span>
