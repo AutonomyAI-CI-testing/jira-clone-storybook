@@ -1,14 +1,7 @@
-import type {
-  LoaderFunction,
-  ActionFunction,
-  MetaFunction,
-} from "react-router";
-import { redirect } from "react-router";
+import type { ActionFunction, MetaFunction } from "react-router";
+import { Outlet, redirect } from "react-router";
 import { ProjectId } from "@domain/project/project";
 import { deleteProject } from "@infrastructure/db/project";
-import { getUserSession } from "@app/session-storage/user-storage.server";
-import { ProjectsView } from "@app/ui/main/projects/projects.view";
-import type { RouteHandle } from "@app/ui/main/main.layout";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction = () => {
@@ -48,19 +41,6 @@ export const meta: MetaFunction = () => {
   return [{ title }, ...formatTags(tags), ...formatProperties(properties)];
 };
 
-export const handle: RouteHandle = { hideHeader: true };
-
-export const loader: LoaderFunction = async ({ request }) => {
-  const userSession = await getUserSession(request);
-  const userId = userSession.getUser();
-
-  if (!userId) {
-    return redirect("/login");
-  }
-
-  return null;
-};
-
 export const action: ActionFunction = async ({ request }) => {
   const formData = await request.formData();
   const _action = formData.get("_action") as string;
@@ -90,5 +70,5 @@ export function ErrorBoundary({ error }: { error: Error }) {
 }
 
 export default function ProjectsRoute() {
-  return <ProjectsView />;
+  return <Outlet />;
 }
