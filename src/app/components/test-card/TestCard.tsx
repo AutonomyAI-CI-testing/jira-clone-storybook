@@ -12,7 +12,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 export const TestCard = (): JSX.Element => (
   <div
     id="testElem"
-    className="w-[254px] overflow-auto bg-black px-5 pt-5 pb-[62px] font-primary text-[#b5b5b5]"
+    className="w-[254px] overflow-auto bg-black px-5 pb-[62px] pt-5 font-primary text-[#b5b5b5]"
   >
     <div className="flex items-center justify-between pr-[4px]">
       <span className="font-primary-bold text-[13.5px] leading-[16px] text-[#b5b5b5]">
