@@ -6,7 +6,7 @@ export default [
   route("action/logout", "routes/action/logout.tsx"),
   route("action/set-theme", "routes/action/set-theme.tsx"),
 
-  // The projects page renders on its own, outside the app shell (no header).
+  // The projects page renders on its own, outside the main app shell.
   route("projects", "routes/projects.tsx"),
 
   layout("routes/__main.tsx", [
