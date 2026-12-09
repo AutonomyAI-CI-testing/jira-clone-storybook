@@ -4,11 +4,12 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useLocation } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
 import { ProjectsView } from "@app/ui/main/projects/projects.view";
+import { FeiView } from "@app/ui/main/fei/fei.view";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction = () => {
@@ -94,6 +95,14 @@ export function ErrorBoundary({ error }: { error: Error }) {
 }
 
 export default function ProjectsRoute() {
+  const { pathname } = useLocation();
   const { projectsSummary } = useLoaderData() as LoaderData;
+
+  // `/projects` renders a full-bleed page of its own. Its only child route
+  // (`/projects/new`) still opens over the project list.
+  if (pathname === "/projects") {
+    return <FeiView />;
+  }
+
   return <ProjectsView projectsSummary={projectsSummary} />;
 }
