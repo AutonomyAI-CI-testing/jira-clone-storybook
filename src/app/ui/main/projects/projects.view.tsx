@@ -1,12 +1,9 @@
-import { Outlet } from "react-router";
-
 export const ProjectsView = (): JSX.Element => {
   return (
-    <div className="flex h-full flex-col bg-black">
-      <div className="flex flex-1 items-center justify-center">
-        <h1 className="font-primary-black text-8xl text-font-success">Fei</h1>
-      </div>
-      <Outlet />
+    <div className="flex h-full items-center justify-center bg-black">
+      <h1 className="font-primary-black text-8xl text-[var(--Green600)]">
+        Fei
+      </h1>
     </div>
   );
 };
