@@ -5,9 +5,9 @@ import ProjectsRoute, { loader } from "@app/routes/__main/projects";
 import { ProjectsView } from "@app/ui/main/projects/projects.view";
 
 /**
- * The projects page is a black surface with a large red "Fei" on it and nothing
- * else: no heading of its own, no add-project button, no project cards. The
- * route's loader still returns the projects, and none of them may reach the
+ * The projects page is a black surface with a large green "Fei" on it and
+ * nothing else: no heading of its own, no add-project button, no project cards.
+ * The route's loader still returns the projects, and none of them may reach the
  * screen.
  */
 const { session, projectsSummary } = vi.hoisted(() => ({
@@ -47,7 +47,7 @@ const renderProjectsRoute = () => {
 };
 
 describe("projects page Fei screen", () => {
-  it("shows only the word Fei, large and red, on a full screen black surface", () => {
+  it("shows only the word Fei, large and green, on a full screen black surface", () => {
     const { container } = render(<ProjectsView />);
 
     expect(container.textContent).toBe("Fei");
@@ -65,16 +65,12 @@ describe("projects page Fei screen", () => {
     expect(heading.className).toContain("font-primary-black");
     expect(heading.className).toContain("text-9xl");
 
-    // The word is painted with the palette's 600-step token the user asked for:
-    // red in this version, green after the later "change Fei font color to be
-    // green" request. Both are accepted; a literal hex, any other colour, or no
-    // colour class at all fails.
+    // The word is painted with the palette's green token; a literal hex, any
+    // other colour, or no colour class at all fails.
     const colorClass = heading.className
       .split(" ")
       .find((name) => name.startsWith("text-[var(--"));
-    expect(["text-[var(--Red600)]", "text-[var(--Green600)]"]).toContain(
-      colorClass
-    );
+    expect(colorClass).toBe("text-[var(--Green600)]");
 
     expect(container.querySelectorAll("img, svg, button, a")).toHaveLength(0);
   });
@@ -97,7 +93,9 @@ describe("projects page Fei screen", () => {
       renderProjectsRoute();
 
       expect(await screen.findByText("Select login user")).toBeTruthy();
-      expect(screen.queryByRole("heading", { level: 1, name: "Fei" })).toBeNull();
+      expect(
+        screen.queryByRole("heading", { level: 1, name: "Fei" })
+      ).toBeNull();
     } finally {
       session.userId = "user-1";
     }
