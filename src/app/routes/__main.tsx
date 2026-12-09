@@ -1,6 +1,6 @@
 import type { LoaderFunction } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useLocation } from "react-router";
 import { User } from "@domain/user/user";
 import { getUserSession } from "@app/session-storage/user-storage.server";
 import { getUser } from "@infrastructure/db/user";
@@ -31,7 +31,13 @@ export const loader: LoaderFunction = async ({ request }) => {
   });
 };
 
+const PROJECTS_PATH = "/projects";
+
 export default function AppRoute() {
   const { user } = useLoaderData() as LoaderData;
-  return <MainLayout user={user} />;
+  const { pathname } = useLocation();
+
+  // The projects page fills the screen on its own, so it renders without the
+  // app header.
+  return <MainLayout user={user} showHeader={pathname !== PROJECTS_PATH} />;
 }
