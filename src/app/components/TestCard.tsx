@@ -92,7 +92,7 @@ const Field = ({ id, label, placeholder, tone, className }: FieldProps) => (
       type="text"
       placeholder={placeholder}
       className={cx(
-        "mt-[10px] h-[36px] w-full bg-[#272822] px-[18px] leading-[14px] text-[#B5B5B5] outline-none",
+        "mt-[10px] h-[36px] w-full bg-[#272822] px-[18px] leading-[14px] text-[#B5B5B5] outline-2",
         FIELD_TONES[tone].input,
         FIELD_TONES[tone].placeholder
       )}
