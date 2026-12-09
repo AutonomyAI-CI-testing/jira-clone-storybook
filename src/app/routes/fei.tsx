@@ -7,7 +7,7 @@ export const meta: MetaFunction = () => {
 export default function FeiRoute() {
   return (
     <div className="flex h-full flex-center bg-white">
-      <span className="font-primary-black text-6xl text-black">Fei</span>
+      <span className="font-primary-black text-6xl text-[var(--Red600)]">Fei</span>
     </div>
   );
 }
