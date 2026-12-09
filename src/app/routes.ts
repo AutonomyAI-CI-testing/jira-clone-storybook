@@ -8,6 +8,7 @@ export default [
 
   layout("routes/__main.tsx", [
     route("projects", "routes/__main/projects.tsx", [
+      index("routes/__main/projects/index.tsx"),
       route("new", "routes/__main/projects/new.tsx"),
     ]),
     route("projects/:projectId", "routes/__main/projects.$projectId.tsx", [
