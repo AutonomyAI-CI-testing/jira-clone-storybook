@@ -1,12 +1,7 @@
-import type {
-  LoaderFunction,
-  ActionFunction,
-  MetaFunction,
-} from "react-router";
-import { data as json, redirect } from "react-router";
+import type { ActionFunction, MetaFunction } from "react-router";
+import { redirect } from "react-router";
 import { ProjectId } from "@domain/project/project";
 import { deleteProject } from "@infrastructure/db/project";
-import { getUserSession } from "@app/session-storage/user-storage.server";
 import { ProjectsView } from "@app/ui/main/projects/projects.view";
 import { formatTags, formatProperties } from "@utils/meta";
 
@@ -45,17 +40,6 @@ export const meta: MetaFunction = () => {
   };
 
   return [{ title }, ...formatTags(tags), ...formatProperties(properties)];
-};
-
-export const loader: LoaderFunction = async ({ request }) => {
-  const userSession = await getUserSession(request);
-  const userId = userSession.getUser();
-
-  if (!userId) {
-    return redirect("/login");
-  }
-
-  return json({});
 };
 
 export const action: ActionFunction = async ({ request }) => {
