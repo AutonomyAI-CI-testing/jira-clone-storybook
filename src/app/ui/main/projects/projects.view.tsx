@@ -16,7 +16,7 @@ export const ProjectsView = ({
   if (isProjectsIndex) {
     return (
       <div className="flex flex-1 items-center justify-center bg-black">
-        <h1 className="font-primary-black text-7xl text-[#ff0000]">Fei</h1>
+        <h1 className="font-primary-black text-7xl text-icon-accent-green">Fei</h1>
       </div>
     );
   }
