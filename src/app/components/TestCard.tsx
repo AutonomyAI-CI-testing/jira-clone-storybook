@@ -3,6 +3,8 @@ import chevronSmallIcon from "./test-card/chevron-small.png";
 import gearIcon from "./test-card/gear.png";
 import infoIcon from "./test-card/info.png";
 
+const BUTTON_LABELS = ["Awesome", "Prepare"];
+
 /**
  * Self-contained component built from a Figma frame, used as a smoke test for
  * the design-to-component path. It takes no props and no route renders it, so
@@ -71,18 +73,15 @@ export const TestCard = (): JSX.Element => {
       />
 
       <div className="ml-6 mt-[22px] flex gap-[17px]">
-        <button
-          type="button"
-          className="h-[37px] w-[85px] rounded bg-[#843A17] text-[11.5px] text-[#8C8078]"
-        >
-          Awesome
-        </button>
-        <button
-          type="button"
-          className="h-[37px] w-[85px] rounded bg-[#843A17] text-[11.5px] text-[#8C8078]"
-        >
-          Prepare
-        </button>
+        {BUTTON_LABELS.map((label) => (
+          <button
+            key={label}
+            type="button"
+            className="h-[37px] w-[85px] rounded bg-[#843A17] text-[11.5px] text-[#8C8078]"
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <span className="mt-[46px] text-[13.5px] leading-4 text-[#B0B0B0]">
