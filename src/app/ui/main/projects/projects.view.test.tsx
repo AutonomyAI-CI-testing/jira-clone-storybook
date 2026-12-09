@@ -5,9 +5,8 @@ import ProjectsRoute from "@app/routes/__main/projects";
 
 import { ProjectsView } from "./projects.view";
 
-// The projects route only wires the view in; its loader/action hit the database.
+// The projects route only wires the view in; its action hits the database.
 vi.mock("@infrastructure/db/project", () => ({
-  getProjectsSummary: vi.fn(),
   deleteProject: vi.fn(),
 }));
 
