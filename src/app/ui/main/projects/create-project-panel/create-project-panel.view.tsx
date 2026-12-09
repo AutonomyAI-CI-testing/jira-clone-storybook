@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Form, useNavigate, useFetcher, useActionData } from "react-router";
+import {
+  Form,
+  useNavigate,
+  useFetcher,
+  useActionData,
+  useNavigation,
+} from "react-router";
 import * as Dialog from "@app/components/dialog/dialog";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import cx from "classix";
@@ -25,6 +31,11 @@ export const CreateProjectPanelView = ({
   );
   const formRef = useRef<HTMLFormElement>(null);
   const fetcher = useFetcher();
+  const transition = useNavigation();
+  // The form submits as a navigation while the Shift + S shortcut goes through
+  // the fetcher, so both signals are combined: the Accept button has to reflect
+  // the save it actually started, whichever path started it.
+  const isPending = transition.state !== "idle" || fetcher.state !== "idle";
   const navigate = useNavigate();
   const actionData = useActionData() as ProjectActionData;
   const { user: loggedUser } = useUserStore();
@@ -160,10 +171,10 @@ export const CreateProjectPanelView = ({
                       name="_action"
                       value="upsert"
                       className="w-fit gap-2 px-8 py-2 font-primary-bold text-lg"
-                      disabled={fetcher.state !== "idle"}
+                      disabled={isPending}
                       aria-label="Accept changes"
                     >
-                      {fetcher.state !== "idle" ? (
+                      {isPending ? (
                         <>
                           Submmiting
                           <Spinner />
