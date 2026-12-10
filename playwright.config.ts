@@ -11,6 +11,8 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "./src/app",
+  /* Vitest unit tests (`*.test.tsx`) sit next to the components they cover, so keep them out of Playwright. */
+  testIgnore: "**/*.test.{ts,tsx}",
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
