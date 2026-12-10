@@ -15,7 +15,7 @@ export const TestCard = (): JSX.Element => {
     >
       <div aria-hidden="true" className="h-[9px] w-full bg-black/60" />
 
-      <div className="flex flex-col px-5 pt-[11px] pb-[62px]">
+      <div className="flex flex-col px-5 pb-[62px] pt-[11px]">
         <div className="flex items-center justify-between">
           <h2 className="text-[13.5px] leading-[16px]">UI magician Agent</h2>
           <GearGlyph />
