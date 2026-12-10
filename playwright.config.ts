@@ -11,6 +11,8 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "./src/app",
+  /* Playwright runs the `*.spec` specs; the `*.test` files belong to Vitest (see vite.config.ts) */
+  testMatch: ["**/*.spec.ts", "**/*.spec.tsx"],
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
