@@ -1,4 +1,5 @@
 import { useId } from "react";
+import cx from "classix";
 
 const FRAME_BACKGROUND = "#1b1b1b";
 const FIELD_BACKGROUND = "#272822";
@@ -55,6 +56,33 @@ const InfoIcon = (): JSX.Element => (
   </svg>
 );
 
+const FieldLabel = ({
+  htmlFor,
+  className,
+  children,
+}: FieldLabelProps): JSX.Element => (
+  <div className={cx("flex items-center gap-2", className)}>
+    <label htmlFor={htmlFor} className="text-[11.5px] leading-[13.92px]">
+      {children}
+    </label>
+    <InfoIcon />
+  </div>
+);
+
+const CardButton = ({
+  children,
+}: {
+  children: React.ReactNode;
+}): JSX.Element => (
+  <button
+    type="button"
+    className="h-[37px] w-[85px] rounded text-[11.5px] leading-[13.92px] text-[#8c8078]"
+    style={{ backgroundColor: BUTTON_BACKGROUND }}
+  >
+    {children}
+  </button>
+);
+
 export const TestCard = (): JSX.Element => {
   const tokenFieldId = useId();
   const designUrlFieldId = useId();
@@ -86,15 +114,9 @@ export const TestCard = (): JSX.Element => {
         <span className="text-[13.5px] leading-[16.34px]">Add New Design</span>
       </div>
 
-      <div className="mt-[28px] flex items-center gap-2 text-[#a4a4a3]">
-        <label
-          htmlFor={tokenFieldId}
-          className="text-[11.5px] leading-[13.92px]"
-        >
-          Personal Access Token
-        </label>
-        <InfoIcon />
-      </div>
+      <FieldLabel htmlFor={tokenFieldId} className="mt-[28px] text-[#a4a4a3]">
+        Personal Access Token
+      </FieldLabel>
 
       <input
         id={tokenFieldId}
@@ -107,15 +129,12 @@ export const TestCard = (): JSX.Element => {
         }}
       />
 
-      <div className="mt-[11px] flex items-center gap-2 text-[#a3a3a2]">
-        <label
-          htmlFor={designUrlFieldId}
-          className="text-[11.5px] leading-[13.92px]"
-        >
-          Design URL
-        </label>
-        <InfoIcon />
-      </div>
+      <FieldLabel
+        htmlFor={designUrlFieldId}
+        className="mt-[11px] text-[#a3a3a2]"
+      >
+        Design URL
+      </FieldLabel>
 
       <input
         id={designUrlFieldId}
@@ -129,20 +148,8 @@ export const TestCard = (): JSX.Element => {
       />
 
       <div className="mt-[22px] flex justify-end gap-[17px]">
-        <button
-          type="button"
-          className="h-[37px] w-[85px] rounded text-[11.5px] leading-[13.92px] text-[#8c8078]"
-          style={{ backgroundColor: BUTTON_BACKGROUND }}
-        >
-          Awesome
-        </button>
-        <button
-          type="button"
-          className="h-[37px] w-[85px] rounded text-[11.5px] leading-[13.92px] text-[#8c8078]"
-          style={{ backgroundColor: BUTTON_BACKGROUND }}
-        >
-          Prepare
-        </button>
+        <CardButton>Awesome</CardButton>
+        <CardButton>Prepare</CardButton>
       </div>
 
       <h3 className="mt-[47px] text-[13.5px] leading-[16.34px] text-[#b0b0b0]">
@@ -151,3 +158,9 @@ export const TestCard = (): JSX.Element => {
     </div>
   );
 };
+
+interface FieldLabelProps {
+  htmlFor: string;
+  className: string;
+  children: React.ReactNode;
+}
