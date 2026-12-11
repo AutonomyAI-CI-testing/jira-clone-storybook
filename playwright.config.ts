@@ -11,6 +11,10 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "./src/app",
+  /* Vitest unit tests live beside the code they test, in the same tree
+     (the `test.include` of vite.config.ts); the e2e specs this config runs
+     are `.spec.ts`. */
+  testIgnore: ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.tsx"],
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
