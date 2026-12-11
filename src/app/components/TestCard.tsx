@@ -114,6 +114,7 @@ const Field = ({
       </div>
       <input
         type="text"
+        aria-label={label}
         placeholder={placeholder}
         className={cx(
           "mt-1.5 w-full bg-[#272822] px-4 font-primary outline-none",
