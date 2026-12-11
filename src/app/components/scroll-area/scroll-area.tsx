@@ -16,12 +16,12 @@ export const ScrollArea = ({
     <ScrollAreaPrimitive.Scrollbar
       orientation="vertical"
       className={cx(
-        "bg-grey-400 hover:bg-grey-600 flex w-2 touch-none select-none rounded-full duration-150 ease-out"
+        "flex w-2 touch-none select-none rounded-full bg-background-neutral duration-150 ease-out hover:bg-background-neutral-hovered"
       )}
     >
       <ScrollAreaPrimitive.Thumb
         className={cx(
-          "bg-font-grey relative h-full flex-1 -translate-x-1/2 -translate-y-1/2 rounded-full",
+          "relative h-full flex-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-icon-subtle",
           "before:absolute before:left-1/2 before:top-1/2"
         )}
       />
