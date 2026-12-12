@@ -50,7 +50,7 @@ describe("ProjectsView on /projects", () => {
     expect(heading).toHaveClass(
       "font-primary-black",
       "text-9xl",
-      "text-[color:var(--Green600)]"
+      "text-[color:var(--Green400)]"
     );
   });
 
