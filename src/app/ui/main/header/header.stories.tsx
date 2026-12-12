@@ -6,7 +6,7 @@ const meta: Meta<typeof Header> = {
   title: "Pages/Main/Header",
   component: Header,
   parameters: {
-    layout: "top",
+    layout: "fullscreen",
   },
   decorators: [
     (Story) => (

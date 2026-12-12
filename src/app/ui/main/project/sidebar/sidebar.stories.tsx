@@ -6,7 +6,7 @@ import { Sidebar } from "./sidebar";
 const meta: Meta<typeof Sidebar> = {
   title: "Pages/Project/Sidebar",
   parameters: {
-    layout: "left",
+    layout: "fullscreen",
   },
   argTypes: {
     projectName: {
@@ -36,7 +36,7 @@ type Story = StoryObj<typeof Sidebar>;
 
 export const Default: Story = {
   render: () => (
-    <div>
+    <div className="flex h-screen">
       <Sidebar
         projectName={projectMock1.name}
         projectDescription={projectMock1.description || "Project description"}
