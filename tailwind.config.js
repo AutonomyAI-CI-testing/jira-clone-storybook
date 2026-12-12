@@ -19,6 +19,7 @@ module.exports = {
         selected: "var(--color-font-selected)",
         inverse: "var(--color-font-inverse)",
         disabled: "var(--color-font-disabled)",
+        splash: "var(--color-font-splash)",
         accent: {
           green: "var(--color-font-accent-green)",
           blue: "var(--color-font-accent-blue)",
@@ -182,6 +183,7 @@ module.exports = {
             pressed: "var(--color-elevation-surface-overlay-pressed)",
           },
           sunken: "var(--color-elevation-surface-sunken)",
+          splash: "var(--color-elevation-surface-splash)",
         },
         shadow: {
           overflow: "var(--color-elevation-shadow-overflow)",
