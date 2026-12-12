@@ -217,6 +217,10 @@
   --color-elevation-surface-raised-pressed: var(--Neutral300);
   --color-elevation-surface-sunken: var(--Neutral100);
 
+  /* Splash */
+  --color-elevation-surface-splash: #000000;
+  --color-font-splash: var(--Red600);
+
   --color-shadow-overflow: 0px 0px 8px rgba(9, 30, 66, 0.16), 0px 0px 1px rgba(9, 30, 66, 0.12);
   --color-shadow-overlay: 0px 8px 12px rgba(9, 30, 66, 0.15), 0px 0px 1px rgba(9, 30, 66, 0.31);
 
@@ -353,6 +357,10 @@
   --color-elevation-surface-raised-hovered: var(--DarkNeutral250);
   --color-elevation-surface-raised-pressed: var(--DarkNeutral300);
   --color-elevation-surface-sunken: var(--DarkNeutral0);
+
+  /* Splash */
+  --color-elevation-surface-splash: #000000;
+  --color-font-splash: var(--Red600);
 
   --color-shadow-overflow: 0px 0px 12px rgba(3, 4, 4, 0.56), 0px 0px 1px rgba(3, 4, 4, 0.5);
   --color-shadow-overlay: 0px 0px 0px rgba(188, 214, 240, 0.12), 0px 8px 12px rgba(3, 4, 4, 0.36),
@@ -492,6 +500,10 @@
   --color-elevation-surface-raised-pressed: var(--DarkNeutral300);
   --color-elevation-surface-sunken: var(--DarkNeutral0);
 
+  /* Splash */
+  --color-elevation-surface-splash: #000000;
+  --color-font-splash: var(--Red600);
+
   --color-shadow-overflow: 0px 0px 12px rgba(3, 4, 4, 0.56), 0px 0px 1px rgba(3, 4, 4, 0.5);
   --color-shadow-overlay: 0px 0px 0px rgba(188, 214, 240, 0.12), 0px 8px 12px rgba(3, 4, 4, 0.36),
     0px 0px 1px rgba(3, 4, 4, 0.5);
@@ -630,6 +642,10 @@
   --color-elevation-surface-raised-pressed: var(--DarkNeutral300);
   --color-elevation-surface-sunken: var(--DarkNeutral0);
 
+  /* Splash */
+  --color-elevation-surface-splash: #000000;
+  --color-font-splash: var(--Red600);
+
   --color-shadow-overflow: 0px 0px 12px rgba(3, 4, 4, 0.56), 0px 0px 1px rgba(3, 4, 4, 0.5);
   --color-shadow-overlay: 0px 0px 0px rgba(188, 214, 240, 0.12), 0px 8px 12px rgba(3, 4, 4, 0.36),
     0px 0px 1px rgba(3, 4, 4, 0.5);
@@ -764,6 +780,10 @@
   --color-elevation-surface-raised-hovered: var(--Neutral300);
   --color-elevation-surface-raised-pressed: var(--Neutral300);
   --color-elevation-surface-sunken: var(--Magenta100);
+
+  /* Splash */
+  --color-elevation-surface-splash: #000000;
+  --color-font-splash: var(--Red600);
 
   --color-shadow-overflow: 0px 0px 8px rgba(9, 30, 66, 0.16), 0px 0px 1px rgba(9, 30, 66, 0.12);
   --color-shadow-overlay: 0px 8px 12px rgba(9, 30, 66, 0.15), 0px 0px 1px rgba(9, 30, 66, 0.31);
