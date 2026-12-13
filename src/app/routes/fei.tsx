@@ -23,13 +23,14 @@ export const meta: MetaFunction = () => {
   return [...formatTags(tags), ...formatProperties(properties)];
 };
 
-// Plain white page with a single centred word. White and black are written as
-// literals on purpose: the request is for those exact values, so the page stays
-// white in every one of the app's themes.
+// Plain white page with a single centred word. The white background is written
+// as a literal on purpose: the request is for that exact value, so the page
+// stays white in every one of the app's themes. The word takes the theme's red
+// accent token, which stays a legible red on white in all five skins.
 export default function FeiRoute() {
   return (
     <main className="flex h-full items-center justify-center bg-white">
-      <h1 className="font-primary-black text-5xl text-black">Fei</h1>
+      <h1 className="font-primary-black text-5xl text-icon-accent-red">Fei</h1>
     </main>
   );
 }
