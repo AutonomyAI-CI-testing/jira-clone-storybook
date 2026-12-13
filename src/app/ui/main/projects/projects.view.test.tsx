@@ -9,7 +9,7 @@ const renderProjectsView = () => {
 };
 
 describe("ProjectsView", () => {
-  it("shows only the Fei wordmark, centered in red on a full-bleed black canvas", () => {
+  it("shows only the Fei wordmark, centered in green on a full-bleed black canvas", () => {
     renderProjectsView();
 
     const wordmark = screen.getByRole("heading", { level: 1 });
@@ -23,8 +23,8 @@ describe("ProjectsView", () => {
     expect(canvas.classList.contains("w-full")).toBe(true);
     expect(canvas.classList.contains("items-center")).toBe(true);
     expect(canvas.classList.contains("justify-center")).toBe(true);
-    // The repo's red, in a large size.
-    expect(wordmark.classList.contains("text-[var(--Red600)]")).toBe(true);
+    // The repo's green, in a large size.
+    expect(wordmark.classList.contains("text-[var(--Green600)]")).toBe(true);
     expect(wordmark.classList.contains("text-5xl")).toBe(true);
     // Nothing else is on the screen.
     expect(document.body.textContent).toBe("Fei");
