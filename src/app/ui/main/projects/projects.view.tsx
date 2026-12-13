@@ -5,10 +5,13 @@ import { Outlet } from "react-router";
  * a black background. The black is a literal (no token is black); the red is
  * the token that stays a true red on black in every theme
  * (--Red600 on light, --Red500 on the dark skins).
+ *
+ * The splash measures itself against the viewport (min-h-screen) so it fills
+ * the page on its own, without depending on an ancestor being full height.
  */
 export const ProjectsView = (): JSX.Element => {
   return (
-    <div className="flex h-full flex-1 items-center justify-center bg-black">
+    <div className="flex min-h-screen items-center justify-center bg-black">
       <h1 className="font-primary-black text-9xl text-icon-accent-red">Fei</h1>
       <Outlet />
     </div>
