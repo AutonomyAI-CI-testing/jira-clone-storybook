@@ -24,6 +24,7 @@ export const CreateProjectPanelView = ({
     null
   );
   const formRef = useRef<HTMLFormElement>(null);
+  const formBodyRef = useRef<HTMLDivElement>(null);
   const fetcher = useFetcher();
   const navigate = useNavigate();
   const actionData = useActionData() as ProjectActionData;
@@ -66,9 +67,7 @@ export const CreateProjectPanelView = ({
       actionData?.errors && Object.keys(actionData?.errors).length > 0;
 
     if (isErrors) {
-      document
-        .getElementById("project-panel-overlay")
-        ?.scrollTo({ top: 0, behavior: "smooth" });
+      formBodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [actionData]);
 
@@ -96,15 +95,22 @@ export const CreateProjectPanelView = ({
               onEscapeKeyDown={handleProgrammaticClose}
               onPointerDownOutside={handleProgrammaticClose}
               className={cx(
-                "max-w-[600px]",
+                "flex max-h-[calc(100vh-80px)] max-w-[600px] flex-col",
                 !isOpen && "translate-y-[10px] opacity-0"
               )}
             >
               <CreateProjectPanelHeader
                 id={project?.id || "Create new project"}
               />
-              <Form method="post" ref={formRef}>
-                <div className="mb-6">
+              <Form
+                method="post"
+                ref={formRef}
+                className="flex min-h-0 flex-col"
+              >
+                <div
+                  ref={formBodyRef}
+                  className="-mx-3 min-h-0 overflow-y-auto px-3"
+                >
                   <Dialog.Title className="-ml-3 mb-8 mt-5">
                     <Title
                       initTitle={project?.name || ""}
@@ -149,7 +155,7 @@ export const CreateProjectPanelView = ({
                     ))}
                   </ul>
                 </div>
-                <div className="mt-6 grid grid-cols-3 items-end justify-center">
+                <div className="mt-6 grid shrink-0 grid-cols-3 items-end justify-center">
                   <span className="font-primary-light text-2xs text-font-subtlest text-opacity-80">
                     Press <Kbd>Shift</Kbd> + <Kbd>S</Kbd> to accept
                   </span>
