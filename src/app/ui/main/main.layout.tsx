@@ -6,7 +6,7 @@ import { Header } from "./header/header";
 export const MainLayout = ({ user }: Props) => {
   const matches = useMatches();
   const isFullBleed = matches.some(
-    (match) => (match.handle as RouteHandle | undefined)?.fullBleed,
+    (match) => (match.handle as RouteHandle | undefined)?.fullBleed
   );
 
   return (
