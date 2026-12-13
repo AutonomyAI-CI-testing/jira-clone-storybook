@@ -29,7 +29,7 @@ describe("ProjectsView", () => {
         "text-8xl",
         "leading-none",
         // The palette green the splash asks for (--Green600).
-        "text-[#22a06b]",
+        "text-[var(--Green600)]",
       ])
     );
 
