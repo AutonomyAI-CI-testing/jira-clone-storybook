@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { withMainContext, withRemixStub } from "@app/stories/utils";
+import { projectsMock } from "@domain/project/project.mock";
 import { ProjectsView } from "./projects.view";
 
 const meta: Meta<typeof ProjectsView> = {
@@ -18,4 +19,28 @@ const meta: Meta<typeof ProjectsView> = {
 export default meta;
 type Story = StoryObj<typeof ProjectsView>;
 
-export const Default: Story = {};
+const projectsSummary = projectsMock.map((project) => ({
+  id: project.id,
+  name: project.name,
+  description: project.description,
+  image: project.image,
+  createdAt: project.createdAt,
+}));
+
+export const Default: Story = {
+  args: {
+    projectsSummary: projectsSummary,
+  },
+};
+
+export const SingleProject: Story = {
+  args: {
+    projectsSummary: projectsSummary.slice(0, 1),
+  },
+};
+
+export const Empty: Story = {
+  args: {
+    projectsSummary: [],
+  },
+};
