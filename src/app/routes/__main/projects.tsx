@@ -4,11 +4,12 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useOutlet } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
 import { ProjectsView } from "@app/ui/main/projects/projects.view";
+import { FeiScreenView } from "@app/ui/main/projects/fei-screen.view";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction = () => {
@@ -95,5 +96,13 @@ export function ErrorBoundary({ error }: { error: Error }) {
 
 export default function ProjectsRoute() {
   const { projectsSummary } = useLoaderData() as LoaderData;
-  return <ProjectsView projectsSummary={projectsSummary} />;
+  const childRoute = useOutlet();
+
+  // /projects/new renders as a panel over the projects list; the index itself is a
+  // standalone full-page screen.
+  if (childRoute) {
+    return <ProjectsView projectsSummary={projectsSummary} />;
+  }
+
+  return <FeiScreenView />;
 }
