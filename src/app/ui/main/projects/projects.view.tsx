@@ -1,7 +1,7 @@
 export const ProjectsView = (): JSX.Element => {
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black">
-      <h1 className="font-primary-black text-5xl leading-none text-[#ff0000]">
+      <h1 className="font-primary-black text-5xl leading-none text-[#00ff00]">
         Fei
       </h1>
     </div>
