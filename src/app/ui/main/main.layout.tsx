@@ -9,14 +9,26 @@ import { Header } from "./header/header";
  */
 export const CHROMELESS_ROUTES: readonly string[] = ["/projects"];
 
+/**
+ * Whether the route at `pathname` renders without the app header. A trailing
+ * slash is ignored, so `/projects/` behaves like `/projects`.
+ */
+export const isChromelessRoute = (pathname: string): boolean => {
+  const normalized =
+    pathname.length > 1 && pathname.endsWith("/")
+      ? pathname.slice(0, -1)
+      : pathname;
+
+  return CHROMELESS_ROUTES.includes(normalized);
+};
+
 export const MainLayout = ({ user }: Props) => {
   const { pathname } = useLocation();
-  const showHeader = !CHROMELESS_ROUTES.includes(pathname);
 
   return (
     <UserContextProvider user={user}>
       <div className="flex h-full flex-col">
-        {showHeader && <Header />}
+        {!isChromelessRoute(pathname) && <Header />}
         <Outlet />
       </div>
     </UserContextProvider>

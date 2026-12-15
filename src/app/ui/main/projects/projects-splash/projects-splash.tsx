@@ -1,10 +1,9 @@
 /**
  * Full-bleed splash that replaces the projects index.
  *
- * It deliberately opts out of the themable surface tokens: the page is black
- * and the wordmark is green whichever theme is active, so it reads the same
- * for every user. The green is the semantic success font color, so it still
- * comes from the design system rather than a hardcoded hex.
+ * The page is deliberately black whatever theme is active, so the wordmark is
+ * the only thing on screen. Its green is the semantic success font color, so
+ * it comes from the design system rather than a hardcoded hex.
  */
 export const ProjectsSplash = (): JSX.Element => {
   return (

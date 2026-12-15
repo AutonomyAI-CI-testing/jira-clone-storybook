@@ -10,7 +10,7 @@ import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
 import { ProjectsView } from "@app/ui/main/projects/projects.view";
 import { ProjectsSplash } from "@app/ui/main/projects/projects-splash/projects-splash";
-import { CHROMELESS_ROUTES } from "@app/ui/main/main.layout";
+import { isChromelessRoute } from "@app/ui/main/main.layout";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction = () => {
@@ -101,7 +101,7 @@ export default function ProjectsRoute() {
 
   // The projects index is a full-bleed splash. Its child route (/projects/new)
   // still renders the projects view, so the create panel has a page behind it.
-  if (CHROMELESS_ROUTES.includes(pathname)) {
+  if (isChromelessRoute(pathname)) {
     return <ProjectsSplash />;
   }
 
