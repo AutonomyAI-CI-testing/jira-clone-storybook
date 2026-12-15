@@ -39,7 +39,9 @@ export const LoginView = ({ users }: Props) => {
             aria-label="Open user select"
           >
             <div className="flex items-center gap-2">
-              <UserAvatar {...selectedValue} />
+              <span aria-hidden="true">
+                <UserAvatar {...selectedValue} />
+              </span>
               <Select.Value />
             </div>
             <Select.TriggerIcon />
@@ -50,7 +52,9 @@ export const LoginView = ({ users }: Props) => {
               {users.map((user, index) => (
                 <Select.Item key={index} value={user.id}>
                   <Select.ItemIndicator />
-                  <UserAvatar {...user} />
+                  <span aria-hidden="true">
+                    <UserAvatar {...user} />
+                  </span>
                   <Select.ItemText>{user.name}</Select.ItemText>
                 </Select.Item>
               ))}

@@ -27,7 +27,7 @@ export const SelectAsignee = ({ initAsignee }: Props): JSX.Element => {
       onValueChange={onValueChange}
     >
       <Select.Trigger aria-label="Open asignee select">
-        <div className="mr-2">
+        <div className="mr-2" aria-hidden="true">
           <UserAvatar {...selectedValue} size={32} />
         </div>
         <Select.Value />
@@ -39,7 +39,9 @@ export const SelectAsignee = ({ initAsignee }: Props): JSX.Element => {
           {users.map((user, index) => (
             <Select.Item key={index} value={user.id}>
               <Select.ItemIndicator />
-              <UserAvatar {...user} />
+              <span aria-hidden="true">
+                <UserAvatar {...user} />
+              </span>
               <Select.ItemText>{user.name}</Select.ItemText>
             </Select.Item>
           ))}

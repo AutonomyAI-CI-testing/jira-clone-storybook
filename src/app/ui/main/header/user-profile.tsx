@@ -24,7 +24,9 @@ export const UserProfile = (): JSX.Element => {
           )}
         >
           <DropdownMenu.Item className="flex flex-col items-center p-3 !outline-none">
-            <UserAvatar {...user} size={80} />
+            <span aria-hidden="true">
+              <UserAvatar {...user} size={80} />
+            </span>
             <span className="mt-2 text-lg text-font">{user.name}</span>
           </DropdownMenu.Item>
           <DropdownMenu.Separator className="h-px bg-border" />

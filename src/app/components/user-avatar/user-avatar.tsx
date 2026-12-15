@@ -33,6 +33,8 @@ export const UserAvatar = ({
         />
         <Avatar.Fallback
           delayMs={0}
+          role="img"
+          aria-label={name}
           className="flex items-center justify-center rounded-full text-[var(--Neutral1000)]"
           style={{
             ...imageSize,
