@@ -190,6 +190,9 @@ module.exports = {
       },
       white: "white",
       black: "black",
+      // Theme-independent literals, for standalone pages that stay white
+      // regardless of the active theme (see the /fei page).
+      red: "var(--Red600)",
       transparent: "transparent",
     },
     fontFamily: {
