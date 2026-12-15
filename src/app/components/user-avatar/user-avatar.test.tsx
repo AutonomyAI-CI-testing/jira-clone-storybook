@@ -12,6 +12,7 @@ import { LoginView } from "@app/ui/login/login.view";
 import { UserProfile } from "@app/ui/main/header/user-profile";
 import { UserAvatarList } from "@app/ui/main/project/board/avatar-list";
 import { IssuePanel } from "@app/ui/main/project/board/issue-panel/issue-panel.view";
+import { CreateProjectPanelView } from "@app/ui/main/projects/create-project-panel/create-project-panel.view";
 import { SelectAsignee } from "@app/ui/main/project/board/issue-panel/select-asignee";
 import { ViewComment } from "@app/ui/main/project/board/issue-panel/comment/view-comment";
 import { UserAvatar } from "./user-avatar";
@@ -193,5 +194,25 @@ describe("UserAvatar screen reader name", () => {
     expect(
       await screen.findByRole("img", { name: "Daniel Serrano" })
     ).toBeTruthy();
+  });
+
+  it("hides the create-project panel's member avatar where the name is written beside it", async () => {
+    render(
+      withRemixStub(
+        <UserContextProvider user={userMock1}>
+          <CreateProjectPanelView users={usersMock} />
+        </UserContextProvider>
+      )
+    );
+
+    // the member row writes the name out as text, so it is announced exactly once ...
+    const name = await screen.findByText("Jessie");
+    expect(screen.getAllByText("Jessie")).toHaveLength(1);
+    // ... and the avatar beside it is not announced as a second copy of that name.
+    const rowAvatar = await screen.findByText("J");
+    expect(screen.queryAllByRole("img", { name: "Jessie" })).not.toContain(
+      rowAvatar
+    );
+    expect(name).toBeTruthy();
   });
 });
