@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import cx from "classix";
 import {
   Form,
   useActionData,
@@ -140,7 +141,10 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
             <Dialog.Content
               onEscapeKeyDown={handleProgrammaticClose}
               onPointerDownOutside={handleProgrammaticClose}
-              className={isOpen ? "" : "translate-y-[10px] opacity-0"}
+              className={cx(
+                "flex max-h-[calc(100vh-80px)] flex-col",
+                !isOpen && "translate-y-[10px] opacity-0"
+              )}
             >
               <PanelHeaderIssue
                 id={issue?.id || "Create new issue"}
@@ -149,8 +153,13 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                   defaultIssuesIds.includes(issue?.id || "")
                 }
               />
-              <Form method="post" onSubmit={handleFormSumbit} ref={formRef}>
-                <div className="grid grid-cols-5 gap-16">
+              <Form
+                method="post"
+                onSubmit={handleFormSumbit}
+                ref={formRef}
+                className="flex min-h-0 flex-col"
+              >
+                <div className="-mx-3 grid min-h-0 grid-cols-5 gap-16 overflow-y-auto px-3">
                   <section className="col-span-3">
                     <div className="my-5 -ml-3 mb-6">
                       <Dialog.Title asChild>
@@ -219,7 +228,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                     </div>
                   </section>
                 </div>
-                <div className="mt-6 grid grid-cols-3 items-end">
+                <div className="mt-6 grid shrink-0 grid-cols-3 items-end">
                   <span className="font-primary-light text-2xs text-font-subtlest text-opacity-80">
                     Press <Kbd>Shift</Kbd> + <Kbd>S</Kbd> to accept
                   </span>
