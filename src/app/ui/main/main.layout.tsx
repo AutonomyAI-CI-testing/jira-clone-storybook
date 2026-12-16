@@ -8,7 +8,7 @@ export const MainLayout = ({ user }: Props) => {
   // hideHeader: true }`, so a page can own the whole viewport.
   const matches = useMatches();
   const hideHeader = matches.some(
-    (match) => (match.handle as RouteHandle | undefined)?.hideHeader,
+    (match) => (match.handle as RouteHandle | undefined)?.hideHeader
   );
 
   return (
