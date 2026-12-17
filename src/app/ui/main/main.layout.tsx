@@ -11,7 +11,7 @@ type RouteHandle = {
 export const MainLayout = ({ user }: Props) => {
   const matches = useMatches();
   const hideHeader = matches.some(
-    (match) => (match.handle as RouteHandle | undefined)?.hideHeader,
+    (match) => (match.handle as RouteHandle | undefined)?.hideHeader
   );
 
   return (
