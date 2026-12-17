@@ -1,35 +1,26 @@
-import { Link, Outlet } from "react-router";
-import { AiOutlinePlus } from "react-icons/ai";
-import { ProjectSummary } from "@domain/project/project";
-import { Button } from "@app/components/button/button";
-import { ProjectCard } from "./project-card/project-card";
+import { useOutlet } from "react-router";
 
-export const ProjectsView = ({
-  projectsSummary,
-}: ProjectsViewProps): JSX.Element => {
+/**
+ * The projects page is a plain black screen with the "Fei" wordmark centered
+ * on it, and nothing else.
+ *
+ * Routes nested under this one (e.g. /projects/new) still render through the
+ * outlet, so only the index itself is replaced.
+ *
+ * Colors: the theme declares no black, so the background is a literal black;
+ * the wordmark uses the palette's Green500 so it keeps the same green in every
+ * theme.
+ */
+export const ProjectsView = (): JSX.Element => {
+  const outlet = useOutlet();
+
+  if (outlet) return <>{outlet}</>;
+
   return (
-    <div className="p-6">
-      <h1 className="font-primary-black text-2xl">PROJECTS</h1>
-      <div className="mt-8">
-        <Link to="new" className="flex w-fit">
-          <Button color="neutral" variant="subtlest" className="py-3 pl-3 pr-4">
-            <span>
-              <AiOutlinePlus size={22} />
-            </span>
-            <span className="leading-4">Add Project</span>
-          </Button>
-        </Link>
-      </div>
-      <div className="mt-4 grid grid-cols-[repeat(auto-fit,_400px)] gap-8">
-        {projectsSummary.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
-      <Outlet />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
+      <h1 className="font-primary-black text-[length:clamp(3rem,15vw,12rem)] leading-none text-[color:var(--Green500)]">
+        Fei
+      </h1>
     </div>
   );
 };
-
-interface ProjectsViewProps {
-  projectsSummary: ProjectSummary[];
-}
