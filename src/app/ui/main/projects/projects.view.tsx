@@ -8,8 +8,8 @@ import { useOutlet } from "react-router";
 export const ProjectsView = (): JSX.Element => {
   const outlet = useOutlet();
 
-  // Nested routes (e.g. /projects/new) keep the layout they had.
-  if (outlet) return <div className="p-6">{outlet}</div>;
+  // Nested routes (e.g. /projects/new) render over the usual app surface.
+  if (outlet) return <div className="flex-1">{outlet}</div>;
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-black">
