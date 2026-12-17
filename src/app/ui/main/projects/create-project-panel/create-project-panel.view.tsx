@@ -116,7 +116,16 @@ export const CreateProjectPanelView = ({
                   <div className="-ml-3 mb-5">
                     <Description initDescription={project?.description || ""} />
                   </div>
-                  <ul className="space-y-1.5">
+                  <p
+                    id="project-members-label"
+                    className="mb-1 font-primary-black"
+                  >
+                    Members
+                  </p>
+                  <ul
+                    aria-labelledby="project-members-label"
+                    className="space-y-1.5"
+                  >
                     {users.map((user) => (
                       <li
                         key={user.id}
