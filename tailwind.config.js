@@ -19,6 +19,7 @@ module.exports = {
         selected: "var(--color-font-selected)",
         inverse: "var(--color-font-inverse)",
         disabled: "var(--color-font-disabled)",
+        wordmark: "var(--color-font-wordmark)",
         accent: {
           green: "var(--color-font-accent-green)",
           blue: "var(--color-font-accent-blue)",

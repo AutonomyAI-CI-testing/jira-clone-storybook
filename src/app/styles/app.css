@@ -166,6 +166,10 @@
   --color-font-accent-blue: var(--Blue800);
   --color-font-accent-green: var(--Green800);
   --color-font-accent-grey: var(--Neutral800);
+  /* Declared here only, so it stays the same in every theme: the standalone
+     "Fei" page keeps its black field and its green word whichever theme is
+     active. */
+  --color-font-wordmark: var(--Green400);
   --color-font-link: var(--Blue700);
   --color-font-link-hovered: var(--Blue800);
   --color-font-link-pressed: var(--Blue800);
