@@ -1,4 +1,5 @@
-const LABEL_CLASS = "flex items-center gap-3 text-[11.5px]/[13.92px] font-semibold";
+const LABEL_CLASS =
+  "flex items-center gap-3 text-[11.5px]/[13.92px] font-semibold";
 const FIELD_CLASS = "mt-3 w-full bg-[#272822] outline-none";
 const BUTTON_CLASS =
   "h-[37px] w-[85px] rounded bg-[#843a17] text-[11.5px]/[13.92px] font-semibold text-[#8c8078]";
@@ -61,7 +62,14 @@ const InfoIcon = () => (
       strokeWidth="1.2"
     />
     <circle cx="7.5" cy="4.5" r="0.85" fill="currentColor" />
-    <rect x="6.85" y="6.6" width="1.3" height="4.8" rx="0.65" fill="currentColor" />
+    <rect
+      x="6.85"
+      y="6.6"
+      width="1.3"
+      height="4.8"
+      rx="0.65"
+      fill="currentColor"
+    />
   </svg>
 );
 
