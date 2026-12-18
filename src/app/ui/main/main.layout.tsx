@@ -8,7 +8,8 @@ import { Header } from "./header/header";
 const HEADERLESS_ROUTES = ["/projects", "/projects/new"];
 
 export const MainLayout = ({ user }: Props) => {
-  const { pathname } = useLocation();
+  // Trailing slashes are not part of the route, so they are ignored here too.
+  const pathname = useLocation().pathname.replace(/\/+$/, "");
   const showHeader = !HEADERLESS_ROUTES.includes(pathname);
 
   return (
