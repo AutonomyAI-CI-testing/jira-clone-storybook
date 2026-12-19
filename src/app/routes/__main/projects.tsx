@@ -4,10 +4,11 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useLocation } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
+import { FeiSplash } from "@app/ui/main/projects/fei-splash/fei-splash";
 import { ProjectsView } from "@app/ui/main/projects/projects.view";
 import { formatTags, formatProperties } from "@utils/meta";
 
@@ -95,5 +96,13 @@ export function ErrorBoundary({ error }: { error: Error }) {
 
 export default function ProjectsRoute() {
   const { projectsSummary } = useLoaderData() as LoaderData;
+  const location = useLocation();
+
+  // The projects index is a plain black screen showing only "Fei". The nested
+  // /projects/new route still renders the projects list behind its dialog.
+  if (location.pathname === "/projects") {
+    return <FeiSplash />;
+  }
+
   return <ProjectsView projectsSummary={projectsSummary} />;
 }
