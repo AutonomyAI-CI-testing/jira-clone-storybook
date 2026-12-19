@@ -4,12 +4,14 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
-import { ProjectsView } from "@app/ui/main/projects/projects.view";
+import { FeiSplashView } from "@app/ui/main/projects/fei-splash.view";
 import { formatTags, formatProperties } from "@utils/meta";
+
+// The projects route is a full-page splash: no shell header (see main.layout.tsx).
+export const handle = { fullPage: true };
 
 export const meta: MetaFunction = () => {
   const title = "Jira clone - Projects";
@@ -94,6 +96,5 @@ export function ErrorBoundary({ error }: { error: Error }) {
 }
 
 export default function ProjectsRoute() {
-  const { projectsSummary } = useLoaderData() as LoaderData;
-  return <ProjectsView projectsSummary={projectsSummary} />;
+  return <FeiSplashView />;
 }
