@@ -4,12 +4,17 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useMatch } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
+import type { MainRouteHandle } from "@app/ui/main/main.layout";
+import { FeiView } from "@app/ui/main/projects/fei.view";
 import { ProjectsView } from "@app/ui/main/projects/projects.view";
 import { formatTags, formatProperties } from "@utils/meta";
+
+// /projects renders without the app chrome: it owns the whole viewport.
+export const handle: MainRouteHandle = { hideChrome: true };
 
 export const meta: MetaFunction = () => {
   const title = "Jira clone - Projects";
@@ -95,5 +100,11 @@ export function ErrorBoundary({ error }: { error: Error }) {
 
 export default function ProjectsRoute() {
   const { projectsSummary } = useLoaderData() as LoaderData;
+  const projectsIndexMatch = useMatch("/projects");
+
+  if (projectsIndexMatch) {
+    return <FeiView />;
+  }
+
   return <ProjectsView projectsSummary={projectsSummary} />;
 }
