@@ -31,6 +31,19 @@ test("shows the word centered on a white background", async ({ page }) => {
   expect(background).toBe("rgb(255, 255, 255)");
 });
 
+test("shows the word in red", async ({ page }) => {
+  await page.goto("/fei");
+
+  const heading = page.getByRole("heading", { name: "Fei" });
+  await expect(heading).toBeVisible();
+
+  const color = await heading.evaluate((element) => getComputedStyle(element).color);
+  const [red, green, blue] = color.match(/\d+/g)!.map(Number);
+
+  expect(red).toBeGreaterThan(green);
+  expect(red).toBeGreaterThan(blue);
+});
+
 test("shows no other text", async ({ page }) => {
   await page.goto("/fei");
 
