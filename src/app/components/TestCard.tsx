@@ -9,7 +9,7 @@ const labelClass = "font-primary-bold text-2xs text-[#a4a4a3]";
 export const TestCard = (): JSX.Element => (
   <div
     id="testElem"
-    className="flex w-[254px] flex-col bg-[#000000] px-5 pt-5 pb-16 font-primary"
+    className="flex w-[254px] flex-col bg-[#000000] px-5 pb-16 pt-5 font-primary"
   >
     <div className="flex items-center justify-between">
       <span className="font-primary-bold text-xs text-[#b5b5b5]">
