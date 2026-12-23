@@ -165,6 +165,7 @@
   --color-font-info: var(--Blue800);
   --color-font-accent-blue: var(--Blue800);
   --color-font-accent-green: var(--Green800);
+  --color-font-accent-green-bold: var(--Green600);
   --color-font-accent-grey: var(--Neutral800);
   --color-font-link: var(--Blue700);
   --color-font-link-hovered: var(--Blue800);
@@ -302,6 +303,7 @@
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
   --color-font-accent-green: var(--Green300);
+  --color-font-accent-green-bold: var(--Green500);
   --color-font-accent-grey: var(--DarkNeutral800);
   --color-font-link: var(--Blue400);
   --color-font-link-hovered: var(--Blue300);
@@ -440,6 +442,7 @@
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
   --color-font-accent-green: var(--Green300);
+  --color-font-accent-green-bold: var(--Green500);
   --color-font-accent-grey: var(--DarkNeutral800);
   --color-font-link: var(--Blue400);
   --color-font-link-hovered: var(--Blue300);
@@ -578,6 +581,7 @@
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
   --color-font-accent-green: var(--Green300);
+  --color-font-accent-green-bold: var(--Green500);
   --color-font-accent-grey: var(--DarkNeutral800);
   --color-font-link: var(--Blue400);
   --color-font-link-hovered: var(--Blue300);
@@ -718,6 +722,7 @@
   --color-font-info: var(--Blue800);
   --color-font-accent-blue: var(--Blue800);
   --color-font-accent-green: var(--Green800);
+  --color-font-accent-green-bold: var(--Green600);
   --color-font-accent-grey: var(--Neutral800);
   --color-font-disabled: var(--Neutral400A);
   --color-font-inverse: var(--Neutral0);
