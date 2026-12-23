@@ -15,7 +15,7 @@ export const ProjectsView = (): JSX.Element => {
         {/* No type token reaches this scale, so the size is set against the
             viewport and clamped: it fills the screen on a desktop and stays
             inside it on a phone. */}
-        <h1 className="text-center font-primary-black text-[clamp(6rem,16vw,16rem)] leading-none text-font-danger">
+        <h1 className="text-center font-primary-black text-[clamp(6rem,16vw,16rem)] leading-none text-font-success">
           Fei
         </h1>
       </div>
