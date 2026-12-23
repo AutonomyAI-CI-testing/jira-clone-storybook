@@ -4,12 +4,15 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
-import { ProjectsView } from "@app/ui/main/projects/projects.view";
+import { FeiPage } from "@app/ui/main/projects/fei-page.view";
 import { formatTags, formatProperties } from "@utils/meta";
+
+// The layout reads this to drop the app header, so this route owns the
+// whole viewport.
+export const handle = { fullscreen: true };
 
 export const meta: MetaFunction = () => {
   const title = "Jira clone - Projects";
@@ -94,6 +97,5 @@ export function ErrorBoundary({ error }: { error: Error }) {
 }
 
 export default function ProjectsRoute() {
-  const { projectsSummary } = useLoaderData() as LoaderData;
-  return <ProjectsView projectsSummary={projectsSummary} />;
+  return <FeiPage />;
 }
