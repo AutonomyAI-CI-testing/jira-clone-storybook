@@ -11,6 +11,8 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "./src/app",
+  /* Vitest runs the *.test.ts(x) unit and component tests; Playwright only drives the browser specs. */
+  testIgnore: ["**/*.test.{ts,tsx}"],
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
