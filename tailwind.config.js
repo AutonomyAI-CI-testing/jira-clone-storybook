@@ -21,6 +21,7 @@ module.exports = {
         disabled: "var(--color-font-disabled)",
         accent: {
           green: "var(--color-font-accent-green)",
+          "green-bold": "var(--color-font-accent-green-bold)",
           blue: "var(--color-font-accent-blue)",
           grey: "var(--color-font-accent-grey)",
         },
