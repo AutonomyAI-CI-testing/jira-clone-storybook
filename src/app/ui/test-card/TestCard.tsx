@@ -1,5 +1,8 @@
 import { MdExpandLess, MdInfoOutline, MdSettings } from "react-icons/md";
 
+const buttonClass =
+  "h-[37px] w-[85px] rounded bg-[#843A17] font-primary-bold text-[11.5px] leading-[14px] text-[#8c8078]";
+
 /**
  * Static recreation of the "UI magician Agent" Figma frame (254 x 508).
  *
@@ -63,18 +66,11 @@ export const TestCard = (): JSX.Element => {
       </div>
 
       <div className="mt-5 flex gap-4 pl-6">
-        <button
-          type="button"
-          className="h-[37px] w-[85px] rounded bg-[#843A17] font-primary-bold text-[11.5px] leading-[14px] text-[#8c8078]"
-        >
-          Awesome
-        </button>
-        <button
-          type="button"
-          className="h-[37px] w-[85px] rounded bg-[#843A17] font-primary-bold text-[11.5px] leading-[14px] text-[#8c8078]"
-        >
-          Prepare
-        </button>
+        {["Awesome", "Prepare"].map((label) => (
+          <button key={label} type="button" className={buttonClass}>
+            {label}
+          </button>
+        ))}
       </div>
 
       <div className="mt-12 font-primary-bold text-[13.5px] text-[#b0b0b0]">
