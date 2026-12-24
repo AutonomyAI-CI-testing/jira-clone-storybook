@@ -6,6 +6,9 @@ export default [
   route("action/logout", "routes/action/logout.tsx"),
   route("action/set-theme", "routes/action/set-theme.tsx"),
 
+  // Standalone page: sits outside the main layout, so it renders on its own.
+  route("fei", "routes/fei.tsx"),
+
   layout("routes/__main.tsx", [
     route("projects", "routes/__main/projects.tsx", [
       route("new", "routes/__main/projects/new.tsx"),
