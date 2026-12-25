@@ -4,11 +4,10 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
+import { Outlet } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
-import { ProjectsView } from "@app/ui/main/projects/projects.view";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction = () => {
@@ -94,6 +93,17 @@ export function ErrorBoundary({ error }: { error: Error }) {
 }
 
 export default function ProjectsRoute() {
-  const { projectsSummary } = useLoaderData() as LoaderData;
-  return <ProjectsView projectsSummary={projectsSummary} />;
+  return (
+    <>
+      <main className="flex flex-1 items-center justify-center bg-black">
+        {/* Plain black and red on purpose: the semantic tokens have no black,
+            and the theme tokens would recolour the red in dark themes. */}
+        <h1 className="font-primary-black text-7xl text-[#ff0000] sm:text-9xl">
+          Fei
+        </h1>
+      </main>
+      {/* /projects/new mounts its create-project panel over this page. */}
+      <Outlet />
+    </>
+  );
 }
