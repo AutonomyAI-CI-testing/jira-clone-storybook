@@ -96,9 +96,9 @@ export default function ProjectsRoute() {
   return (
     <>
       <main className="flex flex-1 items-center justify-center bg-black">
-        {/* Plain black and red on purpose: the semantic tokens have no black,
-            and the theme tokens would recolour the red in dark themes. */}
-        <h1 className="font-primary-black text-7xl text-[#ff0000] sm:text-9xl">
+        {/* Plain black and green on purpose: the semantic tokens have no black,
+            and the theme tokens would recolour the green in dark themes. */}
+        <h1 className="font-primary-black text-7xl text-[#00ff00] sm:text-9xl">
           Fei
         </h1>
       </main>
