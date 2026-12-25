@@ -1,7 +1,7 @@
 export const ProjectsView = (): JSX.Element => {
   return (
     <div className="flex h-full w-full items-center justify-center bg-black">
-      <h1 className="font-primary-black text-7xl text-[#ff0000]">Fei</h1>
+      <h1 className="font-primary-black text-7xl text-[#00ff00]">Fei</h1>
     </div>
   );
 };
