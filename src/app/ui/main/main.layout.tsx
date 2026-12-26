@@ -8,7 +8,9 @@ const headerlessPaths = ["/projects"];
 
 export const MainLayout = ({ user }: Props) => {
   const { pathname } = useLocation();
-  const showHeader = !headerlessPaths.includes(pathname);
+  // Normalising the trailing slash keeps "/projects/" on the bare screen too.
+  const currentPath = pathname.replace(/\/+$/, "") || "/";
+  const showHeader = !headerlessPaths.includes(currentPath);
 
   return (
     <UserContextProvider user={user}>
