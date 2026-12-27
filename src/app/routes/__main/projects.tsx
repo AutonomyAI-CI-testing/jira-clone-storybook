@@ -94,7 +94,7 @@ export function ErrorBoundary({ error }: { error: Error }) {
 export default function ProjectsRoute(): JSX.Element {
   return (
     <div className="flex h-full items-center justify-center bg-black">
-      <span className="font-primary-black text-8xl text-[#e34935]">Fei</span>
+      <span className="font-primary-black text-8xl text-[#22a06b]">Fei</span>
     </div>
   );
 }
