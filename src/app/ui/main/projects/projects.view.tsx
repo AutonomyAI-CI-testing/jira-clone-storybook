@@ -1,31 +1,27 @@
-import { Link, Outlet } from "react-router";
-import { AiOutlinePlus } from "react-icons/ai";
-import { ProjectSummary } from "@domain/project/project";
-import { Button } from "@app/components/button/button";
-import { ProjectCard } from "./project-card/project-card";
+import { useEffect } from "react";
+import type { ProjectSummary } from "@domain/project/project";
 
-export const ProjectsView = ({
-  projectsSummary,
-}: ProjectsViewProps): JSX.Element => {
+/* The projects list is intentionally not rendered here any more: this page is a
+   plain black screen showing only "Fei". The props contract is kept so the route
+   and its stories stay unchanged. */
+/* eslint-disable-next-line @typescript-eslint/no-unused-vars */
+export const ProjectsView = (_props: ProjectsViewProps): JSX.Element => {
+  // The screen covers the whole viewport, so the app chrome behind it must not
+  // stay reachable by keyboard while this page is shown.
+  useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+
+    header.setAttribute("inert", "");
+
+    return () => header.removeAttribute("inert");
+  }, []);
+
   return (
-    <div className="p-6">
-      <h1 className="font-primary-black text-2xl">PROJECTS</h1>
-      <div className="mt-8">
-        <Link to="new" className="flex w-fit">
-          <Button color="neutral" variant="subtlest" className="py-3 pl-3 pr-4">
-            <span>
-              <AiOutlinePlus size={22} />
-            </span>
-            <span className="leading-4">Add Project</span>
-          </Button>
-        </Link>
-      </div>
-      <div className="mt-4 grid grid-cols-[repeat(auto-fit,_400px)] gap-8">
-        {projectsSummary.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
-      <Outlet />
+    <div className="fixed inset-0 z-20 flex items-center justify-center bg-black">
+      <h1 className="font-primary-black text-[10rem] leading-none text-[#ff0000]">
+        Fei
+      </h1>
     </div>
   );
 };
