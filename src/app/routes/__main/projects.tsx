@@ -4,11 +4,9 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
-import { ProjectsView } from "@app/ui/main/projects/projects.view";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction = () => {
@@ -93,7 +91,10 @@ export function ErrorBoundary({ error }: { error: Error }) {
   );
 }
 
-export default function ProjectsRoute() {
-  const { projectsSummary } = useLoaderData() as LoaderData;
-  return <ProjectsView projectsSummary={projectsSummary} />;
+export default function ProjectsRoute(): JSX.Element {
+  return (
+    <div className="flex h-full items-center justify-center bg-black">
+      <span className="font-primary-black text-8xl text-[#e34935]">Fei</span>
+    </div>
+  );
 }
