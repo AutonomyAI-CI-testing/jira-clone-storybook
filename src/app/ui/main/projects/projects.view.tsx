@@ -3,7 +3,7 @@ export const ProjectsView = (): JSX.Element => {
   // included): this page shows nothing but the word.
   return (
     <div className="fixed inset-0 z-20 flex items-center justify-center bg-black">
-      <h1 className="font-primary-black text-8xl leading-none text-[color:var(--Red600)]">
+      <h1 className="font-primary-black text-8xl leading-none text-[color:var(--Green400)]">
         Fei
       </h1>
     </div>
