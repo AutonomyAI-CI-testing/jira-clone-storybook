@@ -38,8 +38,9 @@ describe("FeiView", () => {
       "w-full",
     ]);
 
-    // Large red type. The red is the fixed palette reference --Red600, not the
-    // semantic text-font-danger, so it stays red in every theme on this white page.
+    // Large red type. The red is the fixed palette value (--Red600), not the
+    // themed text-font-danger token: this page stays white in all five themes,
+    // while text-font-danger turns pale pink in dark/lava/lime/barbie.
     expect(classesOf(heading)).toEqual([
       "font-primary-black",
       "text-8xl",
