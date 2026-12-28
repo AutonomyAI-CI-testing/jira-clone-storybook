@@ -6,7 +6,7 @@ export const ProjectsView = (): JSX.Element => {
         theme-independent, so it reads from the palette layer (`--Red600`)
         instead of the per-theme semantic tokens.
       */}
-      <h1 className="font-primary-black text-5xl text-[color:var(--Red600)]">
+      <h1 className="font-primary-black text-[clamp(4rem,18vw,14rem)] leading-none text-[color:var(--Red600)]">
         Fei
       </h1>
     </main>
