@@ -94,7 +94,9 @@ export function ErrorBoundary({ error }: { error: Error }) {
 export default function ProjectsRoute() {
   return (
     <main className="grid h-full w-full place-items-center bg-black">
-      <h1 className="font-primary-black text-5xl text-icon-accent-red">Fei</h1>
+      <h1 className="font-primary-black text-[15vw] leading-none text-icon-accent-red">
+        Fei
+      </h1>
     </main>
   );
 }
