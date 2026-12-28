@@ -5,9 +5,10 @@ import { Header } from "./header/header";
 
 export const MainLayout = ({ user }: Props) => {
   const matches = useMatches();
-  const hideHeader = matches.some(
-    (match) => (match.handle as RouteHandle | undefined)?.hideHeader === true
-  );
+  // Only the route being rendered decides: a nested route keeps the header
+  // unless it asks for the same thing itself.
+  const { hideHeader } = (matches[matches.length - 1]?.handle ??
+    {}) as RouteHandle;
 
   return (
     <UserContextProvider user={user}>
