@@ -12,7 +12,7 @@ const getFeiHeading = (): HTMLElement =>
   screen.getByRole("heading", { level: 1, name: "Fei" });
 
 describe("FeiView", () => {
-  test("shows only the word Fei, centred on a white page, in large black type", () => {
+  test("shows only the word Fei, centred on a white page, in large red type", () => {
     const { container } = render(<FeiView />);
 
     const heading = getFeiHeading();
@@ -38,11 +38,13 @@ describe("FeiView", () => {
       "w-full",
     ]);
 
-    // Large black type.
+    // Large red type. The red is a fixed palette colour, not a themed token:
+    // this page stays white in every theme, where `text-font-danger` would
+    // wash out to a pale pink.
     expect(classesOf(heading)).toEqual([
       "font-primary-black",
       "text-8xl",
-      "text-black",
+      "text-[var(--Red600)]",
     ]);
   });
 });
