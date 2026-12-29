@@ -14,11 +14,12 @@ test("shows the word Fei and nothing else", async ({ page }) => {
   expect(visibleText).toBe("Fei");
 });
 
-test("paints a white background with large black text", async ({ page }) => {
+test("paints a white background with large red text", async ({ page }) => {
   await page.goto("/fei");
 
   const heading = page.getByRole("heading", { name: "Fei" });
-  await expect(heading).toHaveCSS("color", "rgb(0, 0, 0)");
+  // The design system's red for text (text-font-danger) in the light theme.
+  await expect(heading).toHaveCSS("color", "rgb(174, 42, 25)");
   await expect(heading).toHaveCSS("font-size", "48px");
 
   // The white surface is the wrapper, and it fills the viewport.
