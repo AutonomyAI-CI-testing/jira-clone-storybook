@@ -1,5 +1,8 @@
 import { FiChevronUp, FiInfo, FiSettings } from "react-icons/fi";
 
+const buttonClassName =
+  "h-[37px] w-[85px] rounded bg-[#843a17] font-primary-bold text-[11.5px] text-[#8c8078]";
+
 /**
  * A standalone panel reproducing the "UI magician Agent" frame from Figma.
  *
@@ -86,16 +89,10 @@ export const TestCard = (): JSX.Element => {
       </div>
 
       <div className="mt-5 flex gap-4 pl-6">
-        <button
-          type="button"
-          className="h-[37px] w-[85px] rounded bg-[#843a17] font-primary-bold text-[11.5px] text-[#8c8078]"
-        >
+        <button type="button" className={buttonClassName}>
           Awesome
         </button>
-        <button
-          type="button"
-          className="h-[37px] w-[85px] rounded bg-[#843a17] font-primary-bold text-[11.5px] text-[#8c8078]"
-        >
+        <button type="button" className={buttonClassName}>
           Prepare
         </button>
       </div>
