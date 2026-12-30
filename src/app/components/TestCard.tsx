@@ -1,9 +1,18 @@
 import { FiChevronUp, FiInfo, FiSettings } from "react-icons/fi";
 
+const PanelButton = ({ children }: { children: string }) => (
+  <button
+    type="button"
+    className="h-[37px] w-[85px] rounded bg-[#843a17] text-[11.5px] text-[#8c8078]"
+  >
+    {children}
+  </button>
+);
+
 export const TestCard = () => (
   <div
     id="testElem"
-    className="w-[254px] bg-[#1a1a1a] px-5 pt-5 pb-[62px] font-primary text-[#b5b5b5]"
+    className="w-[254px] bg-[#1a1a1a] px-5 pb-[62px] pt-5 font-primary text-[#b5b5b5]"
   >
     <div className="flex items-center justify-between">
       <span className="font-primary-bold text-[13.5px] leading-[16.34px]">
@@ -79,18 +88,8 @@ export const TestCard = () => (
     </div>
 
     <div className="mt-[22px] flex gap-4 pl-6">
-      <button
-        type="button"
-        className="h-[37px] w-[85px] rounded bg-[#843a17] text-[11.5px] text-[#8c8078]"
-      >
-        Awesome
-      </button>
-      <button
-        type="button"
-        className="h-[37px] w-[85px] rounded bg-[#843a17] text-[11.5px] text-[#8c8078]"
-      >
-        Prepare
-      </button>
+      <PanelButton>Awesome</PanelButton>
+      <PanelButton>Prepare</PanelButton>
     </div>
 
     <h3 className="mt-[47px] font-primary-bold text-[13.5px] leading-[16.34px] text-[#b0b0b0]">
