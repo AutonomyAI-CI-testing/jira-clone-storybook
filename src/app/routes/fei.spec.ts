@@ -11,14 +11,14 @@ test("page shows nothing but the word Fei", async ({ page }) => {
   await expect(page.locator("main")).toHaveText("Fei");
 });
 
-test("page is white with large black centered text", async ({ page }) => {
+test("page is white with large red centered text", async ({ page }) => {
   await page.goto("/fei");
 
   const main = page.locator("main");
   await expect(main).toHaveCSS("background-color", "rgb(255, 255, 255)");
 
   const heading = page.getByRole("heading", { name: "Fei", level: 1 });
-  await expect(heading).toHaveCSS("color", "rgb(0, 0, 0)");
+  await expect(heading).toHaveCSS("color", "rgb(227, 73, 53)");
 
   const fontSize = await heading.evaluate((element) =>
     parseFloat(getComputedStyle(element).fontSize)
