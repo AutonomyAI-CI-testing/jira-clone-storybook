@@ -90,6 +90,7 @@ export function TestCard(): JSX.Element {
         <InfoIcon className="shrink-0 text-[#A4A4A3]" />
       </div>
       <input
+        aria-label="Personal Access Token"
         placeholder="figd_xxxxxxxxxxxxxxxxxx"
         className="mt-[12px] h-[36px] w-[211px] border border-[#A5ADAD] bg-[#272822] px-[19px] text-[11.5px] font-semibold text-[#737470] outline-none placeholder:text-[#737470]"
       />
@@ -101,6 +102,7 @@ export function TestCard(): JSX.Element {
         <InfoIcon className="shrink-0 text-[#A3A3A2]" />
       </div>
       <input
+        aria-label="Design URL"
         placeholder="https://www.figma.com/file/:"
         className="mt-[11px] h-[37px] w-[211px] border-2 border-[#929291] bg-[#272822] px-5 text-[10.5px] font-semibold text-[#71726E] outline-none placeholder:text-[#71726E]"
       />
