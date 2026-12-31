@@ -50,9 +50,8 @@ export const meta: MetaFunction = () => {
 
 export const loader: LoaderFunction = async ({ request }) => {
   const userSession = await getUserSession(request);
-  const userId = userSession.getUser();
 
-  if (!userId) {
+  if (!userSession.getUser()) {
     return redirect("/login");
   }
 
