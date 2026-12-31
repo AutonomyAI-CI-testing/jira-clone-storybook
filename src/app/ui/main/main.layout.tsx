@@ -6,7 +6,7 @@ import { Header } from "./header/header";
 export const MainLayout = ({ user }: Props) => {
   const { pathname } = useLocation();
   // The projects page is a full-bleed splash, so it renders without the header.
-  const isSplashPage = pathname === "/projects";
+  const isSplashPage = pathname.replace(/\/+$/, "") === "/projects";
 
   return (
     <UserContextProvider user={user}>
