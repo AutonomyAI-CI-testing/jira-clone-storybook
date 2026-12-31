@@ -108,6 +108,6 @@ export default function ProjectsRoute() {
 
 const BrandScreen = (): JSX.Element => (
   <main className="flex flex-1 items-center justify-center bg-black">
-    <h1 className="font-primary-black text-8xl text-[#ff0000]">Fei</h1>
+    <h1 className="font-primary-black text-8xl text-[#00ff00]">Fei</h1>
   </main>
 );
