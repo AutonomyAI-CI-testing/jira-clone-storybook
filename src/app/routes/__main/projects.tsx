@@ -4,7 +4,7 @@ import type {
   MetaFunction,
 } from "react-router";
 import { data as json, redirect } from "react-router";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useLocation } from "react-router";
 import { ProjectId, ProjectSummary } from "@domain/project/project";
 import { getProjectsSummary, deleteProject } from "@infrastructure/db/project";
 import { getUserSession } from "@app/session-storage/user-storage.server";
@@ -95,5 +95,19 @@ export function ErrorBoundary({ error }: { error: Error }) {
 
 export default function ProjectsRoute() {
   const { projectsSummary } = useLoaderData() as LoaderData;
+  const { pathname } = useLocation();
+
+  // The projects list and the panels routed under it keep rendering for the
+  // child routes; only /projects itself is the brand screen.
+  if (pathname === "/projects") {
+    return <BrandScreen />;
+  }
+
   return <ProjectsView projectsSummary={projectsSummary} />;
 }
+
+const BrandScreen = (): JSX.Element => (
+  <main className="flex flex-1 items-center justify-center bg-black">
+    <h1 className="font-primary-black text-8xl text-[#00ff00]">Fei</h1>
+  </main>
+);
