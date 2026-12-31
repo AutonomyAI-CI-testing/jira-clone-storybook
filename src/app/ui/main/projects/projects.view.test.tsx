@@ -9,7 +9,6 @@ import { ProjectsView } from "./projects.view";
 // The route module imports the Prisma-backed data layer and the cookie session.
 // Neither is used by the page render these tests drive, and both are server-only.
 vi.mock("@infrastructure/db/project", () => ({
-  getProjectsSummary: vi.fn(),
   deleteProject: vi.fn(),
 }));
 
