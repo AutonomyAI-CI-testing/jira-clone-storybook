@@ -3,8 +3,8 @@ import { User } from "@domain/user/user";
 import { UserContextProvider } from "@app/store/user.store";
 import { Header } from "./header/header";
 
-// Routes that render their own full-bleed layout and therefore hide the app
-// header. The projects list is a standalone page with no chrome of its own.
+// Routes that render their own full-bleed page and therefore hide the app
+// header. The projects page is a standalone splash with no chrome of its own.
 const headerlessRoutes = ["/projects"];
 
 export const MainLayout = ({ user }: Props) => {
