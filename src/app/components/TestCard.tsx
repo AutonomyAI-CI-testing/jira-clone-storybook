@@ -22,7 +22,7 @@ const palette = {
 export const TestCard = (): JSX.Element => (
   <div
     id="testElem"
-    className="flex min-h-[508px] w-[254px] flex-col bg-[#1C1D17] p-5 font-primary"
+    className="flex min-h-[508px] w-[254px] flex-col p-5 font-primary"
     style={{ backgroundColor: palette.surface }}
   >
     <div className="flex items-center justify-between">
@@ -86,8 +86,9 @@ export const TestCard = (): JSX.Element => (
       type="text"
       aria-label="Personal Access Token"
       placeholder="figd_xxxxxxxxxxxxxxxxxx"
-      className="mt-[12px] h-9 w-full border border-solid bg-[#272822] px-[19px] text-[11.5px] leading-[14px] outline-none"
+      className="mt-[12px] h-9 w-full border border-solid px-[19px] text-[11.5px] leading-[14px]"
       style={{
+        backgroundColor: palette.fieldFill,
         borderColor: palette.fieldBorder,
         color: palette.placeholder,
       }}
@@ -111,8 +112,9 @@ export const TestCard = (): JSX.Element => (
       type="text"
       aria-label="Design URL"
       placeholder="https://www.figma.com/file/:"
-      className="mt-[11px] h-[37px] w-full border-2 border-solid bg-[#272822] px-[19px] text-[10.5px] leading-[13px] outline-none"
+      className="mt-[11px] h-[37px] w-full border-2 border-solid px-[19px] text-[10.5px] leading-[13px]"
       style={{
+        backgroundColor: palette.fieldFill,
         borderColor: palette.fieldBorderAlt,
         color: palette.placeholderAlt,
       }}
