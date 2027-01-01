@@ -55,6 +55,7 @@ export const loader: LoaderFunction = async ({ request }) => {
     return redirect("/login");
   }
 
+  // The page is a splash, so it loads no data.
   return null;
 };
 

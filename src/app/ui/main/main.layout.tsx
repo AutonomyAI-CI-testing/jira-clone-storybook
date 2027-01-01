@@ -3,19 +3,17 @@ import { User } from "@domain/user/user";
 import { UserContextProvider } from "@app/store/user.store";
 import { Header } from "./header/header";
 
-// Routes that render their own full-screen surface get no app chrome.
-const chromelessPaths = ["/projects"];
+// The projects splash paints its own full-screen surface, so the app
+// chrome is hidden there and only there.
+const chromelessPath = "/projects";
 
 export const MainLayout = ({ user }: Props) => {
   const { pathname } = useLocation();
-  const isChromeless = chromelessPaths.some(
-    (path) => pathname === path || pathname.startsWith(`${path}/`)
-  );
 
   return (
     <UserContextProvider user={user}>
       <div className="flex h-full flex-col">
-        {!isChromeless && <Header />}
+        {pathname !== chromelessPath && <Header />}
         <Outlet />
       </div>
     </UserContextProvider>
