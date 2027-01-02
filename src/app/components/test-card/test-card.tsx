@@ -1,7 +1,14 @@
-// Smoke-test component built from a Figma frame. It is deliberately
-// self-contained: no props, no state, no data. The two fields are static
-// markup, so the buttons and inputs are not wired to anything yet.
+import { useId } from "react";
+
+import { Button } from "@app/components/button/button";
+
+// Static panel reproducing the "Add New Design" card from a Figma frame.
+// It is deliberately self-contained — no props, no state, no data — so the
+// fields and buttons are presentational markup and are not wired to anything.
 export const TestCard = (): JSX.Element => {
+  const tokenFieldId = useId();
+  const designUrlFieldId = useId();
+
   return (
     <div
       id="testElem"
@@ -28,55 +35,20 @@ export const TestCard = (): JSX.Element => {
         </h3>
       </div>
 
-      <div className="mt-4">
-        <div className="flex items-center gap-2">
-          <label
-            htmlFor="test-card-token"
-            className="font-primary-light text-2xs text-font-subtlest"
-          >
-            Personal Access Token
-          </label>
-          <InfoIcon />
-        </div>
-        <input
-          id="test-card-token"
-          type="text"
-          placeholder="figd_xxxxxxxxxxxxxxxxxx"
-          className="mt-2 h-9 w-full rounded bg-background-input px-3 font-primary-light text-2xs text-font outline outline-2 outline-border-input placeholder:text-font-subtlest"
-        />
-      </div>
-
-      <div className="mt-3">
-        <div className="flex items-center gap-2">
-          <label
-            htmlFor="test-card-design-url"
-            className="font-primary-light text-2xs text-font-subtlest"
-          >
-            Design URL
-          </label>
-          <InfoIcon />
-        </div>
-        <input
-          id="test-card-design-url"
-          type="text"
-          placeholder="https://www.figma.com/file/:"
-          className="mt-2 h-9 w-full rounded bg-background-input px-3 font-primary-light text-2xs text-font outline outline-2 outline-border-input placeholder:text-font-subtlest"
-        />
-      </div>
+      <Field
+        id={tokenFieldId}
+        label="Personal Access Token"
+        placeholder="figd_xxxxxxxxxxxxxxxxxx"
+      />
+      <Field
+        id={designUrlFieldId}
+        label="Design URL"
+        placeholder="https://www.figma.com/file/:"
+      />
 
       <div className="mt-6 flex gap-4 pl-6">
-        <button
-          type="button"
-          className="h-9 w-[85px] rounded bg-background-brand-bold font-primary text-2xs text-font-inverse hover:bg-background-brand-bold-hovered active:bg-background-brand-bold-pressed"
-        >
-          Awesome
-        </button>
-        <button
-          type="button"
-          className="h-9 w-[85px] rounded bg-background-brand-bold font-primary text-2xs text-font-inverse hover:bg-background-brand-bold-hovered active:bg-background-brand-bold-pressed"
-        >
-          Prepare
-        </button>
+        <Button>Awesome</Button>
+        <Button>Prepare</Button>
       </div>
 
       <p className="mt-10 font-primary-bold text-xs text-font-subtle">
@@ -86,13 +58,29 @@ export const TestCard = (): JSX.Element => {
   );
 };
 
-const ChevronIcon = ({
-  width,
-  height,
-}: {
-  width: number;
-  height: number;
-}): JSX.Element => {
+const Field = ({ id, label, placeholder }: Props): JSX.Element => {
+  return (
+    <div className="mt-4">
+      <div className="flex items-center gap-2">
+        <label
+          htmlFor={id}
+          className="font-primary-light text-2xs text-font-subtlest"
+        >
+          {label}
+        </label>
+        <InfoIcon />
+      </div>
+      <input
+        id={id}
+        type="text"
+        placeholder={placeholder}
+        className="mt-2 h-9 w-full rounded bg-background-input px-3 font-primary-light text-2xs text-font outline outline-2 outline-border-input placeholder:text-font-subtlest"
+      />
+    </div>
+  );
+};
+
+const ChevronIcon = ({ width, height }: IconProps): JSX.Element => {
   return (
     <svg
       aria-hidden="true"
@@ -155,3 +143,14 @@ const GearIcon = (): JSX.Element => {
     </svg>
   );
 };
+
+interface Props {
+  id: string;
+  label: string;
+  placeholder: string;
+}
+
+interface IconProps {
+  width: number;
+  height: number;
+}
