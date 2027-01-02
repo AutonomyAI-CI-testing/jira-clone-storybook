@@ -5,10 +5,11 @@ import { Header } from "./header/header";
 
 export const MainLayout = ({ user }: Props) => {
   const matches = useMatches();
-  // A route can take over the whole window by hiding the app header.
-  const hideHeader = matches.some(
-    (match) => (match.handle as RouteHandle | undefined)?.hideHeader === true
-  );
+  // The innermost matched route decides, so a screen can take over the whole
+  // window by hiding the app header while a nested screen keeps it.
+  const activeMatch = matches[matches.length - 1];
+  const hideHeader =
+    (activeMatch?.handle as RouteHandle | undefined)?.hideHeader === true;
 
   return (
     <UserContextProvider user={user}>
